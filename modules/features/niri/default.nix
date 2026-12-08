@@ -1,0 +1,22 @@
+# Wrapped niri plus the NixOS module that registers it as a login session.
+{
+  flake.wrappers.niri =
+    { wlib, pkgs, ... }:
+    {
+      imports = [ wlib.wrapperModules.niri ];
+
+      # `niri validate` runs on this file at build time.
+      "config.kdl".content = builtins.readFile ./config/config.kdl;
+      runtimePkgs = [ pkgs.xwayland-satellite ]; # X11 apps
+    };
+
+  flake.modules.nixos.niri =
+    { pkgs, ... }:
+    {
+      programs.niri = {
+        enable = true;
+        package = pkgs.nl.niri;
+      };
+      environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron apps on Wayland
+    };
+}

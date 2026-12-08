@@ -12,11 +12,17 @@ in
         nixos.helix
         nixos.niri
       ];
-    };
 
-  flake.modules.nixos.niri =
-    { pkgs, ... }:
-    {
+      services.displayManager.gdm.enable = true; # login screen
+
+      security.rtkit.enable = true;
+      services.pipewire = {
+        enable = true;
+        alsa.enable = true;
+        pulse.enable = true;
+      };
+
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
     };
 
   flake.modules.nixos.gnome =
