@@ -11,9 +11,18 @@ in
         nixos.ghostty
         nixos.helix
         nixos.niri
+        nixos.noctalia
       ];
 
       services.displayManager.gdm.enable = true; # login screen
+      environment.systemPackages = [
+        pkgs.nl.ghostty
+        pkgs.nl.noctalia
+      ];
+
+      programs.niri.enable = true;
+      programs.niri.package = pkgs.nl.niri;
+      preferences.autostart = [pkgs.nl.noctalia];
 
       security.rtkit.enable = true;
       services.pipewire = {
