@@ -1,0 +1,40 @@
+theme = "nord"
+
+[editor]
+line-number = "relative"
+scrolloff = 8
+
+[editor.file-picker]
+hidden = false # show hidden files
+
+[editor.cursor-shape]
+insert = "bar"
+select = "block"
+
+[editor.indent-guides]
+render = true
+character = "┇"
+skip-levels = 0
+
+[keys.normal]
+"C-y" = ["move_line_up", "scroll_up"]
+"C-e" = ["move_line_down", "scroll_down"]
+"D" = ["extend_to_line_bounds", "delete_selection"]
+"V" = ["goto_first_nonwhitespace", "select_mode", "goto_line_end"]
+### LSP ###
+"H" = "hover" # invoke hover docs, default is <Space>k
+
+[keys.select]
+";" = ["collapse_selection", "normal_mode"]
+
+[keys.normal."C-w"]
+"m" = ":zoom"
+
+[keys.insert]
+"C-c" = "normal_mode"
+"C-n" = "completion" # default is "C-x"
+"tab" = "insert_tab"
+"C-e" = "goto_line_end_newline"
+"C-a" = "goto_first_nonwhitespace"
+"C-u" = "kill_to_line_start"
+"C-k" = "kill_to_line_end"
