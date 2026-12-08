@@ -1,4 +1,4 @@
-# Wrapper (nix run .#helix) plus the NixOS feature that installs it.
+{ self, inputs, ... }:
 {
   flake.wrappers.helix =
     { wlib, pkgs, ... }:
@@ -6,7 +6,7 @@
       imports = [ wlib.modules.default ];
       #  Helix Pacakge
       package = pkgs.steelix;
-      # flags."--config" = "${./config/config.toml}";
+      flags."--config" = "${./config/config.toml}";
       # Language servers, visible to this helix only.
       runtimePkgs = (with pkgs; [
         # Utils
@@ -43,7 +43,7 @@
     {
       hjem.extraModules = [
         {
-          packages = [ pkgs.nl.helix ];
+          packages = [ self.packages.helix ];
           # xdg.config.files."helix/languages.toml".source = ./config/languages.toml;
           xdg.config.files.helix.source = ./config;
         }

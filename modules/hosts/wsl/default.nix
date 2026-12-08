@@ -6,7 +6,7 @@ in
   flake.nixosConfigurations.wsl = inputs.nixpkgs.lib.nixosSystem {
     modules = [
       inputs.nixos-wsl.nixosModules.default
-      ./hardware.nix
+      ./_hardware.nix
       nixos.base
       nixos.helix
       nixos.user-nixos

@@ -1,0 +1,88 @@
+# Modify Defaults:
+# [[mgr.prepend_keymap]]
+# on   = ["d"]
+# run  = "yank --cut"
+# desc = "Yank selected files (cut)."
+# [[mgr.prepend_keymap]]
+# on   = ["x"]
+# run  = "remove"
+# desc = "Trash selected files."
+[[mgr.prepend_keymap]]
+on   = ["D"]
+run  = "noop"
+
+# Directory Shortcuts, requires shortcuts defined in ../.profile
+[[mgr.prepend_keymap]]
+on   = ["g", "h"]
+run  = "cd $HOME"
+desc = "Go to home directory."
+[[mgr.prepend_keymap]]
+on   = ["g", "/"]
+run  = "cd /"
+desc = "Go to root directory."
+[[mgr.prepend_keymap]]
+on   = ["g", "c"]
+run  = "cd $XDG_CONFIG_HOME"
+desc = "Goto $XDG_CONFIG_HOME."
+[[mgr.prepend_keymap]]
+on   = ["g", "l"]
+run  = "cd $HOME/.local"
+desc = "Goto `~/.local`."
+[[mgr.prepend_keymap]]
+on   = ["g", "s"]
+run  = "cd $src"
+desc = "Goto source code."
+[[mgr.prepend_keymap]]
+on   = ["g", "n"]
+run  = "cd $nt"
+desc = "Goto notes directory."
+[[mgr.prepend_keymap]]
+on   = ["g", "m"]
+run  = "cd $media"
+desc = "Goto media directory."
+[[mgr.prepend_keymap]]
+on   = ["g", "f"]
+run  = "cd $files"
+desc = "Goto documents directory."
+[[mgr.prepend_keymap]]
+on   = ["g", "d"]
+run  = "cd $dl"
+desc = "Goto downloads directory."
+[[mgr.prepend_keymap]]
+on   = ["g", "t"]
+run  = "cd $XDG_DATA_HOME/Trash/files"
+desc = "Goto xdg trash directory."
+[[mgr.prepend_keymap]]
+on = ["<C-o>"]
+run = "cd $YAZI_START_DIR"
+desc = "Go back to $YAZI_START_DIR."
+[[mgr.prepend_keymap]]
+on = ["u"]
+run = "plugin restore"
+desc = "Restore trashed files."
+
+# Util
+[[mgr.prepend_keymap]]
+on = ["e"]
+run = "open --editor"
+desc = "Open file in text editor."
+
+# Plugins
+[[mgr.prepend_keymap]]
+on   = ["c", "m"]
+run  = "plugin chmod"
+desc = "Chmod on selected files."
+[[mgr.prepend_keymap]]
+on  = ["M"]
+run = "plugin mount"
+desc = "Mount filesystem."
+[[mgr.prepend_keymap]]
+on   = ["l"]
+run  = "plugin smart-enter"
+desc = "Enter the child directory, or open the file."
+
+# Help
+[[mgr.prepend_keymap]]
+on   = ["?"]
+run  = "help"
+desc = "Open help menu."

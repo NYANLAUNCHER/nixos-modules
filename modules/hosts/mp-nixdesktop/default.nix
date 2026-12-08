@@ -1,11 +1,9 @@
-{ inputs, config, ... }:
-let
+{ inputs, config, ... }: let
   inherit (config.flake.modules) nixos;
-in
-{
+in {
   flake.nixosConfigurations.mp-nixdesktop = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      ./hardware.nix
+      ./_hardware.nix
       nixos.base
       nixos.desktop
       nixos.user-markiep

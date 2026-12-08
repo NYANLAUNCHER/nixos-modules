@@ -1,9 +1,6 @@
-# High-level feature: composes the desktop environment out of smaller ones.
-{ config, ... }:
-let
+{ self, inputs, config, ... }: let
   inherit (config.flake.modules) nixos;
-in
-{
+in {
   flake.modules.nixos.desktop =
     { pkgs, ... }:
     {
@@ -16,8 +13,8 @@ in
 
       services.displayManager.gdm.enable = true; # login screen
       environment.systemPackages = [
-        pkgs.nl.ghostty
-        pkgs.nl.noctalia
+        self.packages.ghostty
+        self.packages.noctalia
       ];
 
       programs.niri.enable = true;

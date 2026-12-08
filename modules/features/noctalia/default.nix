@@ -1,4 +1,4 @@
-# Noctalia v5: bar, launcher, notifications, lock screen, wallpaper.
+{ self, inputs, ... }:
 {
   flake.wrappers.noctalia =
     { wlib, lib, ... }:
@@ -13,7 +13,7 @@
   flake.modules.nixos.noctalia =
     { pkgs, ... }:
     {
-      hjem.extraModules = [ { packages = [ pkgs.nl.noctalia ]; } ];
+      hjem.extraModules = [ { packages = [ self.packages.noctalia ]; } ];
 
       # Back the network, bluetooth, battery and power-profile widgets.
       networking.networkmanager.enable = true;

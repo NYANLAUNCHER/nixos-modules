@@ -27,19 +27,6 @@
     };
   };
 
-  outputs =
-    inputs:
-    let
-      # Searches these paths in ./modules
-      globs = [
-        "/parts.nix"
-        "/features/*.nix"
-        "/features/*/default.nix"
-        "/hosts/*/default.nix"
-        "/users/*.nix"
-      ];
-      toRegex = builtins.replaceStrings [ "." "*" ] [ "\\." "[^/]*" ];
-      regex = builtins.concatStringsSep "|" (map toRegex globs);
-    in
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree.match regex ./modules);
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; }
+   (inputs.import-tree ./modules);
 }

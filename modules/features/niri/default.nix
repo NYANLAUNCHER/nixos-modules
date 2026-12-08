@@ -1,4 +1,4 @@
-# Wrapped niri plus the NixOS module that registers it as a login session.
+{ self, inputs, ... }:
 {
   flake.wrappers.niri =
     { wlib, pkgs, ... }:
@@ -15,7 +15,7 @@
     {
       programs.niri = {
         enable = true;
-        package = pkgs.nl.niri;
+        package = self.packages.niri;
       };
       environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron apps on Wayland
     };
