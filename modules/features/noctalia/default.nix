@@ -12,6 +12,7 @@
     { pkgs, ... }: let
       selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
+      environment.systemPackages = [ selfPkgs.noctalia ];
       # Back the network, bluetooth, battery and power-profile widgets.
       networking.networkmanager.enable = true;
       hardware.bluetooth.enable = true;

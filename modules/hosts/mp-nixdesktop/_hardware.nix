@@ -1,6 +1,4 @@
-# Hand-edited machine config. Don't overwrite this with nixos-generate-config.
-{ config, lib, pkgs, modulesPath, ... }:
-{
+{ config, lib, pkgs, modulesPath, ... }: {
   nixpkgs.config.allowUnfree = true;
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   networking.hostName = "mp-nixdesktop"; # Define your hostname.
