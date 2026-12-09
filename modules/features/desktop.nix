@@ -16,7 +16,6 @@ in {
         enable = true;
         useTextGreeter = true;
         settings.default_session = {
-          # Single-line string: greetd splits `command` itself, so no trailing newline.
           command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
           user = "greeter";
         };

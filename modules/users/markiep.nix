@@ -5,7 +5,10 @@
       extraGroups = [
         "wheel"
         "networkmanager"
+        "docker"
+        "dialout"
       ];
     };
+    users.groups.dialout.members = [ "markiep" ];
   };
 }

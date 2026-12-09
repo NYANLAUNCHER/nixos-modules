@@ -8,12 +8,24 @@ in {
       nixos.desktop
       nixos.user-markiep
       {
-        boot.loader.efi.canTouchEfiVariables = true;
+        boot.loader.systemd-boot.enable = false;
+        boot.loader.efi = {
+          canTouchEfiVariables = true;
+          efiSysMountPoint = "/boot";
+        };
         boot.loader.grub = {
           enable = true;
           devices = [ "nodev" ];
           efiSupport = true;
           useOSProber = true;
+          extraEntries = ''
+            menuentry "UEFI Firmware Settings" {
+              fwsetup
+            }
+          '';
+          extraConfig = ''
+            GRUB_TIMEOUT= -1
+          '';
         };
 
         system.stateVersion = "25.11";

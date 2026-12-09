@@ -1,8 +1,5 @@
 # Base configuration for all hosts
-{ ... }: let
-  # inherit (config.flake) overlays;
-  # inherit (config.flake.modules) nixos;
-in {
+{...}: {
   flake.modules.nixos.base =
     { pkgs, ... }: {
       nix.settings.experimental-features = [
