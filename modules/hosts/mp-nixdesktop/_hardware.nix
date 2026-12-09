@@ -55,6 +55,7 @@
   hardware = {
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     graphics.enable = true;
+    opengl.enable = true;
     nvidia = {
       open = false;
       nvidiaSettings = true;
