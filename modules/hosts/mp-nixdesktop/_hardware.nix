@@ -55,21 +55,12 @@
   hardware = {
     cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     graphics.enable = true;
-    opengl.enable = true;
     nvidia = {
       open = false;
       nvidiaSettings = true;
       modesetting.enable = true;          # Keep GBM enabled for Wayland
       powerManagement.enable = false;     # Disable dynamic P-states to avoid micro-freezes
-      powerManagement.finegrained = true; # Fixes graphical corruption when system is suspended?
-      prime = {
-        offload = {
-          enable = true;
-          enableOffloadCmd = true;
-        };
-        nvidiaBusId = "PCI:1:0:0";
-        amdgpuBusId = "PCI:73:0:0";
-      };
+      # powerManagement.finegrained = true; # Fixes graphical corruption when system is suspended?
       package = config.boot.kernelPackages.nvidiaPackages.latest; # Use latest driver
     };
   };
