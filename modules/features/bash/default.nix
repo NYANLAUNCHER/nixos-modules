@@ -18,6 +18,5 @@
     { pkgs, ... }: let
       selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
     in {
-      hjem.extraModules = [ { packages = [ selfPkgs.bash ]; } ];
     };
 }

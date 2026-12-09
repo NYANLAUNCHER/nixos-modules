@@ -6,17 +6,11 @@
       imports = [ wlib.modules.default ];
       #  Helix Pacakge
       package = pkgs.yazi;
-      # flags."--config" = "";
+      # flags."--config" = "${./config}";
       # runtimePkgs = (with pkgs; []);
     };
 
   flake.modules.nixos.yazi =
     { pkgs, ... }: {
-      hjem.extraModules = [
-        {
-          packages = [ self.packages.yazi ];
-          xdg.config.files.helix.source = ./config;
-        }
-      ];
     };
 }

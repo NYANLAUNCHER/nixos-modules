@@ -43,13 +43,6 @@
   flake.modules.nixos.helix =
     { pkgs, ... }:
     {
-      # hjem.extraModules = [
-      #   {
-      #     packages = [ self.packages.helix ];
-      #     # xdg.config.files."helix/languages.toml".source = ./config/languages.toml;
-      #     xdg.config.files.helix.source = ./config;
-      #   }
-      # ];
       environment.sessionVariables.EDITOR = "hx";
     };
 }
