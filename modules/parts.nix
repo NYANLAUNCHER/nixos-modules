@@ -12,7 +12,7 @@
   ];
 
   # Expose every wrapper as pkgs.nl.<name>, built against the host's own pkgs.
-  flake.overlays.default = final: _prev: {
-    nl = builtins.mapAttrs (_: wrapper: wrapper.wrap { pkgs = final; }) config.flake.wrappers;
-  };
+  # flake.overlays.default = final: _prev: {
+  #   nl = builtins.mapAttrs (_: wrapper: wrapper.wrap { pkgs = final; }) config.flake.wrappers;
+  # };
 }

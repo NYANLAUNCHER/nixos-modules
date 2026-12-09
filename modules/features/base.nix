@@ -1,7 +1,7 @@
 # What every host gets.
 { config, ... }:
 let
-  inherit (config.flake) overlays;
+  # inherit (config.flake) overlays;
   inherit (config.flake.modules) nixos;
 in
 {
@@ -10,7 +10,7 @@ in
     {
       imports = [ nixos.hjem ];
 
-      nixpkgs.overlays = [ overlays.default ];
+      # nixpkgs.overlays = [ overlays.default ];
       nix.settings.experimental-features = [
         "nix-command"
         "flakes"

@@ -14,7 +14,7 @@
     { pkgs, ... }: {
       hjem.extraModules = [
         {
-          packages = [ self.packages.helix ];
+          packages = [ self.packages.yazi ];
           xdg.config.files.helix.source = ./config;
         }
       ];

@@ -11,11 +11,12 @@
     };
 
   flake.modules.nixos.niri =
-    { pkgs, ... }:
-    {
+    { pkgs, ... }: let
+      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
+    in {
       programs.niri = {
         enable = true;
-        package = self.packages.niri;
+        package = selfPkgs.niri;
       };
       environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron apps on Wayland
     };

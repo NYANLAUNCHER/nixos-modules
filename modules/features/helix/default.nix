@@ -6,7 +6,10 @@
       imports = [ wlib.modules.default ];
       #  Helix Pacakge
       package = pkgs.steelix;
-      flags."--config" = "${./config/config.toml}";
+      flags = {
+        "--config" = "${./config}/config.toml";
+        "-w" = "${./config}";
+      };
       # Language servers, visible to this helix only.
       runtimePkgs = (with pkgs; [
         # Utils
@@ -37,17 +40,16 @@
       ]);
     };
 
-  # hx has no flag for languages.toml, so hjem links it into ~/.config.
   flake.modules.nixos.helix =
     { pkgs, ... }:
     {
-      hjem.extraModules = [
-        {
-          packages = [ self.packages.helix ];
-          # xdg.config.files."helix/languages.toml".source = ./config/languages.toml;
-          xdg.config.files.helix.source = ./config;
-        }
-      ];
+      # hjem.extraModules = [
+      #   {
+      #     packages = [ self.packages.helix ];
+      #     # xdg.config.files."helix/languages.toml".source = ./config/languages.toml;
+      #     xdg.config.files.helix.source = ./config;
+      #   }
+      # ];
       environment.sessionVariables.EDITOR = "hx";
     };
 }

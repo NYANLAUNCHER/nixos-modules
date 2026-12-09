@@ -11,9 +11,10 @@
     };
 
   flake.modules.nixos.noctalia =
-    { pkgs, ... }:
-    {
-      hjem.extraModules = [ { packages = [ self.packages.noctalia ]; } ];
+    { pkgs, ... }: let
+      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
+    in {
+      hjem.extraModules = [ { packages = [ selfPkgs.noctalia ]; } ];
 
       # Back the network, bluetooth, battery and power-profile widgets.
       networking.networkmanager.enable = true;

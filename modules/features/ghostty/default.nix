@@ -1,4 +1,4 @@
-{ self, inputs, ... }:
+{ self, ... }:
 {
   flake.wrappers.ghostty =
     { wlib, ... }:
@@ -9,8 +9,9 @@
     };
 
   flake.modules.nixos.ghostty =
-    { pkgs, ... }:
-    {
-      hjem.extraModules = [ { packages = [ self.packages.ghostty ]; } ];
+    { pkgs, ... }: let
+      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
+    in {
+      hjem.extraModules = [ { packages = [ selfPkgs.ghostty ]; } ];
     };
 }
