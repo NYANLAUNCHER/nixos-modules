@@ -1,8 +1,6 @@
-{ self, inputs, ... }:
-{
+{ self, inputs, ... }: {
   flake.wrappers.yazi =
-    { wlib, pkgs, ... }:
-    {
+    { wlib, pkgs, ... }: {
       imports = [ wlib.modules.default ];
       #  Helix Pacakge
       package = pkgs.yazi;

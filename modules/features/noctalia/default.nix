@@ -1,8 +1,6 @@
-{ self, inputs, ... }:
-{
+{ self, inputs, ... }: {
   flake.wrappers.noctalia =
-    { wlib, lib, ... }:
-    {
+    { wlib, lib, ... }: {
       imports = [ wlib.wrapperModules.noctalia ];
 
       settings = lib.recursiveUpdate (fromTOML (builtins.readFile ./config/config.toml)) {

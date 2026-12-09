@@ -1,5 +1,4 @@
-{ self, ... }:
-{
+{ self, ... }: {
   flake.wrappers.bash =
     { pkgs, wlib, ... }: {
       imports = [ wlib.modules.default ];
@@ -9,7 +8,7 @@
         BASHRC = "${./config}/.bashrc";
       };
       flags = {
-        "--noprofile" = true;
+        # "--noprofile" = true;
         "--rcfile" = "$BASHRC";
       };
     };

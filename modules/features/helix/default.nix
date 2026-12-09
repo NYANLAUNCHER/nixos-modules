@@ -1,8 +1,6 @@
-{ self, inputs, ... }:
-{
+{ self, inputs, ... }: {
   flake.wrappers.helix =
-    { wlib, pkgs, ... }:
-    {
+    { wlib, pkgs, ... }: {
       imports = [ wlib.modules.default ];
       #  Helix Pacakge
       package = pkgs.steelix;
@@ -41,8 +39,7 @@
     };
 
   flake.modules.nixos.helix =
-    { pkgs, ... }:
-    {
+    { pkgs, ... }: {
       environment.sessionVariables.EDITOR = "hx";
     };
 }

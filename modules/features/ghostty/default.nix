@@ -1,8 +1,6 @@
-{ self, ... }:
-{
+{ self, ... }: {
   flake.wrappers.ghostty =
-    { wlib, ... }:
-    {
+    { wlib, ... }: {
       imports = [ wlib.wrapperModules.ghostty ];
       # Interpolating the whole directory keeps relative includes working.
       settings.config-file = "${./config}/config";

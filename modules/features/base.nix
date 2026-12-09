@@ -1,16 +1,10 @@
-# What every host gets.
-{ config, ... }:
-let
+# Base configuration for all hosts
+{ ... }: let
   # inherit (config.flake) overlays;
-  inherit (config.flake.modules) nixos;
-in
-{
+  # inherit (config.flake.modules) nixos;
+in {
   flake.modules.nixos.base =
-    { pkgs, ... }:
-    {
-      imports = [ nixos.hjem ];
-
-      # nixpkgs.overlays = [ overlays.default ];
+    { pkgs, ... }: {
       nix.settings.experimental-features = [
         "nix-command"
         "flakes"

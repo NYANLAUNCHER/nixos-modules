@@ -1,8 +1,6 @@
-{ self, inputs, ... }:
-{
+{ self, inputs, ... }: {
   flake.wrappers.niri =
-    { wlib, pkgs, ... }:
-    {
+    { wlib, pkgs, ... }: {
       imports = [ wlib.wrapperModules.niri ];
 
       # `niri validate` runs on this file at build time.

@@ -1,7 +1,7 @@
 {...}: {
   flake.modules.nixos.gnome =
     { pkgs, ... }: let
-      wallpaper = "file://${./_assets/wallpaper.png}";
+      wallpaper = "file://${../_assets/wallpaper.png}";
     in {
       services.displayManager.gdm.enable = true;
       services.desktopManager.gnome.enable = true;
