@@ -3,14 +3,14 @@
 shopt -s autocd
 shopt -s direxpand
 export HISTFILE="$HOME/.local/state/.bash_history"
-fn_update_prompt() {
+update_prompt() {
     export _prompt_shell_info=""
     if [[ ${IN_NIX_SHELL+x} ]]; then
         _prompt_shell_info="\[\033[1;33m\](nix-shell)\[\033[0m\]"
     fi
     export PS1="\n\[\033[1;32m\][\[\e]0;\u@\h: \w\a\]\u@\h:\w]$_prompt_shell_info\$\[\033[0m\] "
 }
-export PROMPT_COMMAND="fn_update_prompt"
+export PROMPT_COMMAND="update_prompt"
 # Aliases:
 alias o="\$OPENER"
 alias e="\$EDITOR"
