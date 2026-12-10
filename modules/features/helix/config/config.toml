@@ -24,11 +24,15 @@ skip-levels = 0
 ### LSP ###
 "H" = "hover" # invoke hover docs, default is <Space>k
 
-[keys.select]
-";" = ["collapse_selection", "normal_mode"]
-
 [keys.normal."C-w"]
 "m" = ":zoom"
+
+[keys.normal."g"]
+"j" = "goto_last_line"
+"k" = "goto_file_start"
+
+[keys.select]
+";" = ["collapse_selection", "normal_mode"]
 
 [keys.insert]
 "C-c" = "normal_mode"

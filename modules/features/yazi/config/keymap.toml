@@ -22,12 +22,12 @@ run  = "cd /"
 desc = "Go to root directory."
 [[mgr.prepend_keymap]]
 on   = ["g", "c"]
-run  = "cd ~/.nixos/modules/features"
-desc = "Goto ~/.nixos/modules/features/."
+run  = "cd $XDG_CONFIG_HOME"
+desc = "Goto $XDG_CONFIG_HOME."
 [[mgr.prepend_keymap]]
 on   = ["g", "l"]
 run  = "cd $HOME/.local"
-desc = "Goto `~/.local/`."
+desc = "Goto `~/.local`."
 [[mgr.prepend_keymap]]
 on   = ["g", "s"]
 run  = "cd $src"

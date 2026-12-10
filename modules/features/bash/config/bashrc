@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-bind -f "$INPUTRC"
+[[ -f $INPUTRC ]] && bind -f "$INPUTRC"
 shopt -s autocd
 shopt -s direxpand
 export HISTFILE="$HOME/.local/state/.bash_history"

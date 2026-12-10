@@ -1,11 +1,11 @@
-{ self, ... }: {
+{...}: {
   flake.wrappers.bash =
     { pkgs, wlib, ... }: {
       imports = [ wlib.modules.default ];
       package = pkgs.bash;
       env = {
-        INPUTRC = "${./config}/.inputrc";
-        BASHRC = "${./config}/.bashrc";
+        INPUTRC = "${./config}/inputrc";
+        BASHRC = "${./config}/bashrc";
       };
       flags = {
         # "--noprofile" = true;
@@ -13,9 +13,5 @@
       };
     };
 
-  flake.modules.nixos.bash =
-    { pkgs, ... }: let
-      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
-    in {
-    };
+  flake.modules.nixos.bash = {...}: { };
 }
