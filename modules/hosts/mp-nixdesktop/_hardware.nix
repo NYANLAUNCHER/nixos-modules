@@ -1,9 +1,6 @@
 { config, lib, pkgs, modulesPath, ... }: {
   nixpkgs.config.allowUnfree = true;
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  networking.hostName = "mp-nixdesktop"; # Define your hostname.
-  time.timeZone = "America/Chicago";
-  time.hardwareClockInLocalTime = true;
 
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 

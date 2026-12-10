@@ -8,6 +8,10 @@ in {
       nixos.desktop
       nixos.user-markiep
       {
+        networking.hostName = "mp-nixdesktop"; # Define your hostname.
+        time.timeZone = "America/Chicago";
+        time.hardwareClockInLocalTime = true;
+
         boot.loader.systemd-boot.enable = false;
         boot.loader.efi = {
           canTouchEfiVariables = true;
