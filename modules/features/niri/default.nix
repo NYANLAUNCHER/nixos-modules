@@ -1,4 +1,4 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.wrappers.niri =
     { wlib, pkgs, ... }: {
       imports = [ wlib.wrapperModules.niri ];
@@ -13,7 +13,7 @@
     in {
       programs.niri = {
         enable = true;
-        package = selfPkgs.niri;
+        package = pkgs.niri;
       };
       environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron apps on Wayland
     };

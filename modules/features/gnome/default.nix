@@ -17,7 +17,6 @@
 
       fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-      # A default the user can still change in GNOME Settings.
       programs.dconf.profiles.user.databases = [
         {
           settings."org/gnome/desktop/background" = {

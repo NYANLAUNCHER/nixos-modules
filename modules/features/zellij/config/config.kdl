@@ -1,0 +1,52 @@
+// Run `zellij setup --check` for troubleshooting and inspecting
+// current config locations and features that are enabled.
+theme "nord"
+// See: ./keybinds/unlock-first.kdl
+keybinds preset="unlock-first" unlock="Ctrl g" primary="Ctrl" secondary="Alt" {
+  shared {
+    // absolute tab movements
+    bind "Alt 1" { GoToTab 1; }
+    bind "Alt 2" { GoToTab 2; }
+    bind "Alt 3" { GoToTab 3; }
+    bind "Alt 4" { GoToTab 4; }
+    bind "Alt 5" { GoToTab 5; }
+    bind "Alt 6" { GoToTab 6; }
+    bind "Alt 7" { GoToTab 7; }
+    bind "Alt 8" { GoToTab 8; }
+    bind "Alt 9" { GoToTab 9; }
+    bind "Alt 0" { GoToTab 10; }
+  }
+}
+// See: ./layouts/custom.kdl
+default_layout "custom"
+
+// When attaching to an existing session with other users,
+// should the session be mirrored (true)
+// or should each user have their own cursor (false)
+// Default: false
+//mirror_session true
+
+// Choose what to do when zellij receives SIGTERM, SIGINT, SIGQUIT or SIGHUP
+// eg. when terminal window with an active zellij session is closed
+on_force_close "quit"
+// Remove stupid pop-ups
+show_startup_tips false
+// Remove pane frame
+pane_frames false
+// On certain configurations, or terminals mouse_mode can interfere with copying text.
+mouse_mode true
+mouse_hover_effects true
+mouse_hover_tips true
+scroll_mode_sync false
+// 100_000 should never exceed 6MB per shell pane, unless the lines are very long
+scroll_buffer_size 100000
+// Command to execute when copying text. Text will be piped to stdin of program
+// to perform copy. Can be used with terminal emulators which do not support
+// OSC 52 ANSI control sequence (used on default without this option).
+//copy_command "xclip -selection clipboard" // x11
+//copy_command "wl-copy"                    // wayland
+// Choose the destination for copied text (x11/wayland only), if copy_command not set
+// Options:
+//   - system (default)
+//   - primary
+//copy_clipboard "primary"

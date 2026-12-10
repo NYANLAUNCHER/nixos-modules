@@ -3,30 +3,21 @@
 shopt -s autocd
 shopt -s direxpand
 export HISTFILE="$HOME/.local/state/.bash_history"
-update_prompt() {
+fn_update_prompt() {
     export _prompt_shell_info=""
     if [[ ${IN_NIX_SHELL+x} ]]; then
         _prompt_shell_info="\[\033[1;33m\](nix-shell)\[\033[0m\]"
     fi
     export PS1="\n\[\033[1;32m\][\[\e]0;\u@\h: \w\a\]\u@\h:\w]$_prompt_shell_info\$\[\033[0m\] "
 }
-export PROMPT_COMMAND="update_prompt"
+export PROMPT_COMMAND="fn_update_prompt"
 # Aliases:
 alias o="\$OPENER"
-fn_edit() {
-if [ -z "$@" ]; then # insert default arguments
-  if [ "$EDITOR" = "nvim" ] && [ -f "Session.vim" ]; then
-    $EDITOR -S "Session.vim"
-  else
-    $EDITOR ./
-  fi
-else
-  $EDITOR "$@"
-fi
-}
-alias e="fn_edit"
+alias e="\$EDITOR"
 alias a="touch"
 alias sudoe="sudo \$EDITOR"
+alias todo="\$EDITOR \${todo:-\$HOME/notes/TODO.md}" # $todo defined in ~/.profile
+alias ef="fn_edit_flake"
 fn_edit_flake() { # search upwards for flake.nix
   [[ -f "flake.nix" ]] && $EDITOR "$@" -- "flake.nix" && return 0
   local dir="$PWD"
@@ -41,8 +32,6 @@ fn_edit_flake() { # search upwards for flake.nix
   echo "Abandoned search for flake.nix @ $(realpath -s $dir)"
   return 1
 }
-alias ef="fn_edit_flake"
-alias todo="\$EDITOR \$todo" # $todo defined in ~/.profile
 fn_ll() (
   [[ -d "$1" ]] && echo || true
   cd -- "${1:-.}" || return

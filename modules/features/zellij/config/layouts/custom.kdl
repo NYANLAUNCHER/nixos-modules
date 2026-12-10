@@ -1,0 +1,19 @@
+layout {
+  pane size=1 borderless=true {
+    plugin location="tab-bar"
+  }
+  pane
+  pane size=1 borderless=true {
+    plugin location="status-bar"
+  }
+  swap_floating_layout {
+    floating_panes max_panes=4 {
+      pane {
+        x "5%"
+        y "10%"
+        width  "90%"
+        height "80%"
+      }
+    }
+  }
+}

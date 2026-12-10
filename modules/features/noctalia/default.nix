@@ -1,4 +1,4 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.wrappers.noctalia =
     { wlib, lib, ... }: {
       imports = [ wlib.wrapperModules.noctalia ];

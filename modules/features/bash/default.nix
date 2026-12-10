@@ -8,7 +8,6 @@
         BASHRC = "${./config}/bashrc";
       };
       flags = {
-        # "--noprofile" = true;
         "--rcfile" = "$BASHRC";
       };
     };

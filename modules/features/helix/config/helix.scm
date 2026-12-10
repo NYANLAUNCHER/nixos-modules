@@ -17,10 +17,16 @@
                (lambda (_) (cd)))
 
 ;; Commands ;;
-(provide Q Qa)
+(provide Q Qa W Wa)
 ;;@doc
 ;; Alias to :quit!
 (define (Q) (hx.quit!))
 ;;@doc
 ;; Alias to :quit-all!
 (define (Qa) (hx.quit-all!))
+;;@doc
+;; Alias to :write
+(define (W) (hx.write))
+;;@doc
+;; Alias to :write-all
+(define (W) (hx.write-all))
