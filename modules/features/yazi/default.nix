@@ -1,14 +1,12 @@
-{ self, inputs, ... }: {
+{...}: {
   flake.wrappers.yazi =
     { wlib, pkgs, ... }: {
       imports = [ wlib.modules.default ];
-      #  Helix Pacakge
       package = pkgs.yazi;
-      # flags."--config" = "${./config}";
-      # runtimePkgs = (with pkgs; []);
+      env = {
+        YAZI_CONFIG_HOME="${./config}";
+      };
     };
 
-  flake.modules.nixos.yazi =
-    { pkgs, ... }: {
-    };
+  flake.modules.nixos.yazi = {...}: { };
 }

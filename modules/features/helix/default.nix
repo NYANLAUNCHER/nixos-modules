@@ -6,7 +6,6 @@
       package = pkgs.steelix;
       flags = {
         "--config" = "${./config}/config.toml";
-        "-w" = "${./config}";
       };
       # Language servers, visible to this helix only.
       runtimePkgs = (with pkgs; [

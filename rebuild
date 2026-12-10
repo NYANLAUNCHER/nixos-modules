@@ -1,0 +1,5 @@
+#!/bin/sh
+path=$(dirname "$(readlink -f "$0")")
+[ -z "$1" ] && { nixos-rebuild ''; exit; }
+echo "nixos-rebuild $1 --flake ${path}#$(uname -n)"
+nixos-rebuild "$1" --flake "${path}#$(uname -n)"

@@ -1,12 +1,3 @@
-# Modify Defaults:
-# [[mgr.prepend_keymap]]
-# on   = ["d"]
-# run  = "yank --cut"
-# desc = "Yank selected files (cut)."
-# [[mgr.prepend_keymap]]
-# on   = ["x"]
-# run  = "remove"
-# desc = "Trash selected files."
 [[mgr.prepend_keymap]]
 on   = ["D"]
 run  = "noop"
