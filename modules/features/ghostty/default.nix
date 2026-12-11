@@ -1,4 +1,4 @@
-{ self, ... }: {
+{...}: {
   flake.wrappers.ghostty =
     { wlib, ... }: {
       imports = [ wlib.wrapperModules.ghostty ];
@@ -6,9 +6,5 @@
       settings.config-file = "${./config}/config";
     };
 
-  flake.modules.nixos.ghostty =
-    { pkgs, ... }: let
-      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
-    in {
-    };
+  flake.modules.nixos.ghostty = {...}: {};
 }

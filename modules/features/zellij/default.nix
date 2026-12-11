@@ -7,6 +7,4 @@
         "--config-dir" = "${./config}";
       };
     };
-
-  flake.modules.nixos.zellij = {...}: { };
 }

@@ -12,5 +12,5 @@
       };
     };
 
-  flake.modules.nixos.bash = {...}: { };
+  flake.modules.nixos.bash = {...}: {};
 }

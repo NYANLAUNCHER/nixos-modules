@@ -7,6 +7,4 @@
         YAZI_CONFIG_HOME="${./config}";
       };
     };
-
-  flake.modules.nixos.yazi = {...}: { };
 }
