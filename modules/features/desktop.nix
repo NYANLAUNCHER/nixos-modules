@@ -2,9 +2,7 @@
   inherit (config.flake.modules) nixos;
 in {
   flake.modules.nixos.desktop =
-    { pkgs, ... }: let
-      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
-    in {
+    { pkgs, ... }: {
       imports = [
         nixos.ghostty
         nixos.helix

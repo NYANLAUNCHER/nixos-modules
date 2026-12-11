@@ -8,9 +8,7 @@
     };
 
   flake.modules.nixos.niri =
-    { pkgs, ... }: let
-      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
-    in {
+    { pkgs, ... }: {
       programs.niri = {
         enable = true;
         package = pkgs.niri;

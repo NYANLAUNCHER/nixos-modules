@@ -1,16 +1,22 @@
-{ self, ... }: {
+{...}: {
   flake.wrappers.helix =
-    { wlib, pkgs, config, ... }: let
-      config_dir = ./config;
+    { wlib, pkgs, ... }: let
+      helixConfig = ''${(pkgs.runCommand "helix-config" {} ''
+        mkdir -p $out/helix
+        cp -r ${./config}/. $out/helix/
+      '')}/helix'';
     in {
       imports = [ wlib.modules.default ];
       #  Helix Pacakge
       package = pkgs.steelix;
-      flags = {
-        "--config" = "${config_dir}/config.toml";
+      # flags = { "--config" = "${helixConfig}/config.toml"; };
+      env = {
+        HELIX_CONFIG_DIR = "${helixConfig}";
+        XDG_CONFIG_HOME = {
+          data = "\${HELIX_CONFIG_DIR}/..";
+          esc-fn = wlib.escapeShellArgWithEnv;
+        };
       };
-      # TODO: Copy config/ as helix/ into the store to be seen by $XDG_CONFIG_HOME
-      # env = { # XDG_CONFIG_HOME = "${}"; };
       # Language servers, visible to this helix only.
       runtimePkgs = (with pkgs; [
         # Utils
@@ -42,10 +48,4 @@
     };
 
   flake.modules.nixos.helix = {...}: {};
-  # flake.modules.nixos.helix =
-  #   { pkgs, ... }: let
-  #     selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
-  #   in {
-  #     environment.sessionVariables.EDITOR = "${selfPkgs.helix}/bin/hx";
-  #   };
 }
