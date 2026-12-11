@@ -3,9 +3,7 @@
   flake.modules.nixos.user-nixos = {
     users.users.nixos = {
       isNormalUser = true;
-      extraGroups = [ "wheel" ];
+      extraGroups = [ "wheel" "docker" ];
     };
-
-    hjem.users.nixos.enable = true;
   };
 }
