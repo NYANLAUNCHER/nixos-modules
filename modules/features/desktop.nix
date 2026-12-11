@@ -1,10 +1,12 @@
-{ config, ... }: let
+{ self, config, ... }: let
   inherit (config.flake.modules) nixos;
 in {
-  # Only responsible for setting up desktop (environment)
-  # base.nix and shell.nix install the standard package set
+  # NOTE: This module should only be responsible for setting up the desktop (environment)
+  # base.nix and shell.nix are responsible for installing the standard package set
   flake.modules.nixos.desktop =
-    { pkgs, ... }: {
+    { pkgs, ... }: let
+      selfPkgs = self.packages.${pkgs.stdenv.hostPlatform.system};
+    in {
       imports = [
         nixos.niri
         nixos.noctalia
@@ -12,14 +14,20 @@ in {
 
       services.greetd = {
         enable = true;
-        useTextGreeter = true;
+        # useTextGreeter = true;
         settings.default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
-          user = "greeter";
+          # command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
+          command = "${selfPkgs.niri}/bin/niri-session";
+          user = "markiep";
         };
       };
+      systemd.user.services.niri.enableDefaultPath = false;
 
-      environment.systemPackages = [ ];
+      security.polkit.enable = true; # polkit
+      services.gnome.gnome-keyring.enable = true; # secret service
+      security.pam.services.swaylock = {};
+      programs.waybar.enable = true; # top bar
+      environment.systemPackages = with pkgs; [ fuzzel swaylock mako swayidle ];
 
       security.rtkit.enable = true;
       services.pipewire = {
