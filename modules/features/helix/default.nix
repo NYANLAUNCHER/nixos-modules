@@ -11,9 +11,9 @@
       package = pkgs.steelix;
       # flags = { "--config" = "${helixConfig}/config.toml"; };
       env = {
-        HELIX_CONFIG_DIR = "${helixConfig}";
+        HELIX_CONFIG_HOME = "${helixConfig}";
         XDG_CONFIG_HOME = {
-          data = "\${HELIX_CONFIG_DIR}/..";
+          data = "\${HELIX_CONFIG_HOME}/..";
           esc-fn = wlib.escapeShellArgWithEnv;
         };
       };
@@ -46,6 +46,4 @@
         vscode-css-languageserver
       ]);
     };
-
-  flake.modules.nixos.helix = {...}: {};
 }

@@ -11,6 +11,4 @@
         "--rcfile" = "$BASHRC";
       };
     };
-
-  flake.modules.nixos.bash = {...}: {};
 }

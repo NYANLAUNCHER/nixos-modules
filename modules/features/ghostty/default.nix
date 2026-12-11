@@ -5,6 +5,4 @@
       # Interpolating the whole directory keeps relative includes working.
       settings.config-file = "${./config}/config";
     };
-
-  flake.modules.nixos.ghostty = {...}: {};
 }

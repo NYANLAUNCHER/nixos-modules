@@ -11,13 +11,10 @@
       time.timeZone = "America/Chicago";
       i18n.defaultLocale = "en_US.UTF-8";
 
-      environment.systemPackages = with pkgs; [
+      # Only put necessary packages here
+      environment.systemPackages = (with pkgs; [
         git
         curl
-        btop
-        fd
-        jq
-        ripgrep-all
-      ];
+      ]);
     };
 }

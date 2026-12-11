@@ -1,11 +1,11 @@
-{ self, config, ... }: let
+{ config, ... }: let
   inherit (config.flake.modules) nixos;
 in {
+  # Only responsible for setting up desktop (environment)
+  # base.nix and shell.nix install the standard package set
   flake.modules.nixos.desktop =
     { pkgs, ... }: {
       imports = [
-        nixos.ghostty
-        nixos.helix
         nixos.niri
         nixos.noctalia
       ];

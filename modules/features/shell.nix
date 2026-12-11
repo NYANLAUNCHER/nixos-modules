@@ -17,6 +17,10 @@
         helix
         yazi
         zellij
+      ]) ++ (with pkgs; [
+        btop ripgrep-all fd jq
       ]);
     };
+
+  flake.modules.nixos.shell = {...}: { };
 }
