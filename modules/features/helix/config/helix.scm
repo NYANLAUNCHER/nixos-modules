@@ -30,3 +30,6 @@
 ;;@doc
 ;; Alias to :write-all
 (define (W) (hx.write-all))
+;;@doc
+;; Print 'ls -l' info on the current file
+(define (file-info) (hx.run-shell-command "ls -l %{file_path_absolute}"))

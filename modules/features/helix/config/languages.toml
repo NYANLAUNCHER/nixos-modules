@@ -1,10 +1,10 @@
 [[language]]
-name = "lua"
-indent = { tab-width = 2, unit = "  " }
+name = "rust"
+indent = { tab-width = 4, unit = "    " }
 
 [[language]]
 name = "kdl"
-indent = { tab-width = 2, unit = "  " }
+indent = { tab-width = 4, unit = "    " }
 
 [[language]]
 name = "ini"

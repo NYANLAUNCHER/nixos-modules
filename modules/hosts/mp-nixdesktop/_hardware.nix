@@ -52,11 +52,8 @@
     graphics.enable = true;
     nvidia = {
       open = false;
-      nvidiaSettings = true;
       modesetting.enable = true;          # Keep GBM enabled for Wayland
-      powerManagement.enable = false;     # Disable dynamic P-states to avoid micro-freezes
-      # powerManagement.finegrained = true; # Fixes graphical corruption when system is suspended?
-      package = config.boot.kernelPackages.nvidiaPackages.latest; # Use latest driver
+      # package = config.boot.kernelPackages.nvidiaPackages.latest; # Use latest driver
     };
   };
 }

@@ -3,9 +3,10 @@ theme = "nord"
 [editor]
 line-number = "relative"
 scrolloff = 8
+rulers = [120]
 
 [editor.file-picker]
-hidden = false # show hidden files
+hidden = false # don't hide files
 
 [editor.cursor-shape]
 insert = "bar"
@@ -19,8 +20,8 @@ skip-levels = 0
 [keys.normal]
 "C-y" = ["move_line_up", "scroll_up"]
 "C-e" = ["move_line_down", "scroll_down"]
-"D" = ["extend_to_line_bounds", "delete_selection"]
-"V" = ["goto_first_nonwhitespace", "select_mode", "goto_line_end"]
+"V" = ["select_mode", "goto_line_end"]
+"D" = ["select_mode", "goto_line_end", "delete_selection"]
 ### LSP ###
 "H" = "hover" # invoke hover docs, default is <Space>k
 

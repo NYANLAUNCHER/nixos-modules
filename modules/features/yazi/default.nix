@@ -6,5 +6,8 @@
       env = {
         YAZI_CONFIG_HOME="${./config}";
       };
+      runtimePkgs = (with pkgs; [
+        exiftool
+      ]);
     };
 }

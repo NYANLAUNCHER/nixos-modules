@@ -2,6 +2,7 @@
 host="$(uname -n)"
 path=$(dirname "$(readlink -f "$0")")
 uname -r | grep -qi -- '-WSL' && host="wsl"
+[ -z "$2" ] || host="$2" 
 printf "Found host: \033[1;32m%s\033[0m\n" "$host"
 [ -z "$1" ] && { nixos-rebuild ''; exit; }
 echo "nixos-rebuild $1 --flake ${path}#${host}"

@@ -24,7 +24,8 @@
 ;;@doc
 ;; Get the currently set language
 ;; TODO: Return a string
-(define (get-language) (hx.run-shell-command "echo %{language}"))
+(define (get-language) (hx.echo "%{language}"))
+; (define (get-language) (hx.run-shell-command "echo %{language}"))
 
 ;;@doc
 ;; Get the helix data directory located at $XDG_CONFIG_HOME/helix or ~/.local/share/helix

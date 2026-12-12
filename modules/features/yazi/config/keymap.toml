@@ -1,8 +1,17 @@
+# Remove Defaults:
 [[mgr.prepend_keymap]]
-on   = ["D"]
+on   = "D"
 run  = "noop"
+[[mgr.prepend_keymap]]
+on   = "G"
+run  = "noop"
+# Replace Defaults:
+[[mgr.prepend_keymap]]
+on = ["g", "e"]
+run = "arrow bot"
+desc = "Goto bottom."
 
-# Directory Shortcuts, requires shortcuts defined in ../.profile
+# Directory Shortcuts:
 [[mgr.prepend_keymap]]
 on   = ["g", "h"]
 run  = "cd $HOME"
@@ -15,6 +24,10 @@ desc = "Go to root directory."
 on   = ["g", "c"]
 run  = "cd $XDG_CONFIG_HOME"
 desc = "Goto $XDG_CONFIG_HOME."
+[[mgr.prepend_keymap]]
+on   = ["g", "$"]
+run  = "cd ~/.nixos"
+desc = "Goto `~/.nixos`."
 [[mgr.prepend_keymap]]
 on   = ["g", "l"]
 run  = "cd $HOME/.local"
@@ -33,11 +46,11 @@ run  = "cd $media"
 desc = "Goto media directory."
 [[mgr.prepend_keymap]]
 on   = ["g", "f"]
-run  = "cd $files"
+run  = "cd $XDG_DOCUMENTS_DIR"
 desc = "Goto documents directory."
 [[mgr.prepend_keymap]]
 on   = ["g", "d"]
-run  = "cd $dl"
+run  = "cd $XDG_DOWNLOAD_DIR"
 desc = "Goto downloads directory."
 [[mgr.prepend_keymap]]
 on   = ["g", "t"]
@@ -52,13 +65,19 @@ on = ["u"]
 run = "plugin restore"
 desc = "Restore trashed files."
 
-# Util
+# File Manipulation:
+[[mgr.prepend_keymap]]
+on = "%"
+run = "toggle_all --state=on"
+desc = "Select all files in current working directory."
+
+# Util:
 [[mgr.prepend_keymap]]
 on = ["e"]
 run = "open --editor"
 desc = "Open file in text editor."
 
-# Plugins
+# Plugins:
 [[mgr.prepend_keymap]]
 on   = ["c", "m"]
 run  = "plugin chmod"
@@ -72,7 +91,7 @@ on   = ["l"]
 run  = "plugin smart-enter"
 desc = "Enter the child directory, or open the file."
 
-# Help
+# Help:
 [[mgr.prepend_keymap]]
 on   = ["?"]
 run  = "help"

@@ -3,28 +3,24 @@
 shopt -s autocd
 shopt -s direxpand
 export HISTFILE="$HOME/.local/state/.bash_history"
-update_prompt() {
-    export _prompt_shell_info=""
-    if [[ ${IN_NIX_SHELL+x} ]]; then
-        _prompt_shell_info="\[\033[1;33m\](nix-shell)\[\033[0m\]"
-    fi
-    export PS1="\n\[\033[1;32m\][\[\e]0;\u@\h: \w\a\]\u@\h:\w]$_prompt_shell_info\$\[\033[0m\] "
-}
-export PROMPT_COMMAND="update_prompt"
 # Aliases:
 alias o="\$OPENER"
 alias e="\$EDITOR"
 alias a="touch"
 alias sudoe="sudo \$EDITOR"
-alias todo="\$EDITOR \${todo:-\$HOME/notes/TODO.md}" # $todo defined in ~/.profile
-alias ef="fn_edit_flake"
-fn_edit_flake() { # search upwards for flake.nix
+TODO="\${TODO:-\$HOME/notes/TODO.md}"
+_todo() {
+  [[ -n "$TODO" ]] && "$EDITOR" "$TODO" || echo "\$TODO is not set."
+}
+alias todo="\$EDITOR \$TODO"
+alias ef="_edit_flake"
+_edit_flake() { # search upwards for flake.nix
   [[ -f "flake.nix" ]] && $EDITOR "$@" -- "flake.nix" && return 0
   local dir="$PWD"
   while [[ ! -d "$(realpath -s $dir/.git)" ]] && [[ "$(realpath -s $dir)" != "/" ]]; do
     dir="$dir/.." # continue upwards
     if [[ -f "$dir/flake.nix" ]]; then
-      [[ ! -z "$@" ]] && echo "$EDITOR "$(realpath -s $dir)/flake.nix" -- "$@""
+      [[ ! -z "$@" ]] && echo "$EDITOR" "$(realpath -s $dir)/flake.nix" -- "$@"
       $EDITOR "$@" -- "$dir/flake.nix"
       return 0 # exit function
     fi
@@ -32,7 +28,7 @@ fn_edit_flake() { # search upwards for flake.nix
   echo "Abandoned search for flake.nix @ $(realpath -s $dir)"
   return 1
 }
-fn_ll() (
+_ll() (
   [[ -d "$1" ]] && echo || true
   cd -- "${1:-.}" || return
   local -a files=()
@@ -41,24 +37,20 @@ fn_ll() (
   done < <(
     {
       # hidden dirs
-      find -L . -mindepth 1 -maxdepth 1 -xtype l   -type d -name '.*' -printf '%f\0' | sort -z # links
-      find -L . -mindepth 1 -maxdepth 1 -xtype d -name '.*' -printf '%f\0' | sort -z # non-links
+      find -L . -mindepth 1 -maxdepth 1 -type d -name '.*' -printf '%f\0' | sort -z
       # visible dirs
-      find -L . -mindepth 1 -maxdepth 1 -xtype d ! -name '.*' -printf '%f\0' | sort -z # non-links
-      find -L . -mindepth 1 -maxdepth 1 -xtype l   -type d ! -name '.*' -printf '%f\0' | sort -z # links
+      find -L . -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\0' | sort -z
       # visible files
-      find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l ! -name '.*' -printf '%f\0' | sort -z # non-links
-      find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d !  -name '.*' -printf '%f\0' | sort -z # links
+      find -L . -mindepth 1 -maxdepth 1 ! -type d ! -name '.*' -printf '%f\0' | sort -z
       # hidden files
-      find -L . -mindepth 1 -maxdepth 1 -xtype l ! -type d  -name '.*' -printf '%f\0' | sort -z # links
-      find -L . -mindepth 1 -maxdepth 1 ! -xtype d,l -name '.*' -printf '%f\0' | sort -z # non-links
+      find -L . -mindepth 1 -maxdepth 1 ! -type d -name '.*' -printf '%f\0' | sort -z
     }
   )
   ((${#files[@]})) && ls -hlAU --color=always -d -- "${files[@]}"
   [[ -d "$1" ]] || echo
 )
-alias ll="fn_ll"
-bind -x '"\C-j": "fn_ll"'
+alias ll="_ll"
+bind -x '"\C-j": "_ll"'
 
 # <A-z>  ->  cd -
 bind '"\ez": "\C-e\C-ucd -\C-m"'
@@ -68,8 +60,8 @@ alias cdtmp="cd \$(mktemp -d)"
 alias cargo-docs="cargo doc --no-deps --open"
 
 ## Nix & Home-Manager
-alias nsh="fn_nsh"
-fn_nsh() { # `nix shell` wrapper
+alias nsh="_nsh"
+_nsh() { # `nix shell` wrapper
     local pkgs=()
     local passthrough=false
     for i in "$@"; do
@@ -85,36 +77,30 @@ fn_nsh() { # `nix shell` wrapper
     echo "nix shell --impure ${pkgs[*]}"
     nix shell --impure "${pkgs[@]}"
 }
-alias nr="fn_nr"
-fn_nr() { # `nix run` wrapper
+alias nr="_nr"
+_nr() { # `nix run` wrapper
     echo "nix run --impure nixpkgs#$1 -- ${*:2}"
     nix run --impure "nixpkgs#$1" -- "${@:2}"
 }
 # query nixpkgs
 alias npq="nix search nixpkgs" # run `npq <query> --json | jq` if you're cool
-alias npq-meta="fn_npq_meta"
-# query nixpkgs package meta data
-fn_npq_meta() {
-  # $1 = package query
-  # $2-$n = jq arguments
-  if [ -n "$1" ]; then
-    query=$1
-    shift
-    nix search nixpkgs "$query" --json |
-      jq -r 'keys[]' |
-      while IFS= read -r attr; do
-        printf '"%s": ' "$attr"
-        nix eval --json "nixpkgs#$attr.meta" 2>/dev/null | jq "$@"
-      done
+alias npq-desc="_npq_desc"
+_npq_desc() {
+  nix eval --json "nixpkgs#$1.meta" | jq '.description'
+}
+# query meta data on a nixpkgs package using jq
+alias npq-meta="_npq_meta"
+_npq_meta() {
+  if [[ -n "$2" ]]; then
+    nix eval --json "nixpkgs#$1.meta" | jq "${@:2}"
   else
-    printf '%s\n' "First argument must be a package query." >&2
-    return 1
+    nix eval --json "nixpkgs#$1.meta" | jq
   fi
 }
 
 alias hm="home-manager"
-alias hms="fn_hms"
-fn_hms() {
+alias hms="_hms"
+_hms() {
     # "$hm" variable is defined in ~/config/home-manager/.profile
     local hm_dir="${hm:-$HOME/.config/home-manager}"
     local flake="" # specify the flake configuration to use
@@ -127,9 +113,9 @@ fn_hms() {
     [[ -f ~/.bashrc ]] && source ~/.bashrc || echo "Couldn't find ~/.bashrc"
 }
 
-alias y="fn_yazi"
+alias y="_yazi"
 bind '"\C-o": "\C-e\C-uy\C-m"' # open yazi with <C-o> keybind
-fn_yazi() {
+_yazi() {
   export YAZI_START_DIR="$(pwd)"
   local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
   yazi "$@" --cwd-file="$tmp"
@@ -145,8 +131,8 @@ alias mpvv="mpv --no-audio"
 
 # Ai
 alias ai="ollama run \$OLLAMA_MODEL"
-alias opencode="fn_opencode"
-fn_opencode() {
+alias opencode="_opencode"
+_opencode() {
     # run `OLLAMA_MODEL="<model_name>" opencode` to override the default model
     local model="${OLLAMA_MODEL:-$OLLAMA_DEFAULT_AGENT_MODEL}"
     if [[ -n "$model" ]]; then
@@ -157,13 +143,7 @@ fn_opencode() {
     fi
 }
 
-alias miniprompt="export PS1='> ';" # Miniture prompt for popup terminals
 alias diff="diff --color=always"
 alias grep="grep --color=always"
 alias rga="rga --line-number"
 alias diff="diff --color=always"
-alias find1="fn_find1"
-fn_find1() {
-  find -L "$1" -mindepth 1 -maxdepth 1 "${@:2}"
-}
-alias dsize="du -Lsh"

@@ -6,3 +6,4 @@ https://www.youtube.com/ (12050) YouTube
 https://github.com/mattwparas/helix-config/tree/master mattwparas/helix-config
 https://github.com/mattwparas/helix/blob/steel-event-system/STEEL.md helix/STEEL.md at steel-event-system · mattwparas/helix
 https://www.grymoire.com/Unix/Sh.html POSIX Shell Tutorial
+https://nix-community.github.io/nix-wrapper-modules/lib/wlib.html#function-library-wlib.escapeShellArgWithEnv wlib - nix-wrapper-modules
