@@ -1,11 +1,5 @@
 [[language]]
-name = "rust"
-indent = { tab-width = 4, unit = "    " }
-
-[[language]]
-name = "kdl"
-indent = { tab-width = 4, unit = "    " }
-
-[[language]]
 name = "ini"
-file-types = ["ini", "conf"]
+file-types = [
+  {glob = "mpv/*.conf"}
+]

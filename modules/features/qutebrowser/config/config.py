@@ -75,6 +75,7 @@ c.url.searchengines = {
     'DEFAULT': 'https://search.brave.com/search?q={}',
     #:open /s <site> <query>
     '/s': 'https://search.brave.com/search?q=site%3A{}',
+    '/sgh': 'https://search.brave.com/search?q=site%3Agithub.com {}',
     '/gh': 'https://github.com/NYANLAUNCHER?tab=repositories&q={}',# search personal repos
     '/nw': 'https://wiki.nixos.org/w/index.php?search={}', # NixOS Wiki
     '/no': 'https://search.nixos.org/options?channel=26.05&query={}&type=options', # NixOS configuration options
