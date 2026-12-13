@@ -257,8 +257,19 @@ def unbind(key, modes):
         config.bind(key, "nop", mode=mode)
 
 ## Readline-style bindings
-m=["insert", "command", "prompt"]
-bind("<Alt-e>",  "edit-text",               modes=["insert"]) # edit text prompt in text editor
+m=["insert"]
+bind("<Alt-e>",  "edit-text",                           modes=m) # open text prompt in text editor
+bind("<Ctrl-m>", "fake-key <Enter>",                    modes=m) # return
+bind("<Ctrl-h>", "fake-key <Backspace>",                modes=m) # backspace
+bind("<Ctrl-a>", "fake-key <Home>",                     modes=m) # go to start
+bind("<Ctrl-e>", "fake-key <End>",                      modes=m) # go to end
+bind("<Ctrl-f>", "fake-key <Ctrl-Right>",               modes=m) # go forward a word
+bind("<Ctrl-b>", "fake-key <Ctrl-Left>",                modes=m) # go back a word
+bind("<Ctrl-w>", "fake-key <Ctrl-backspace>",           modes=m) # delete last word
+bind("<Alt-d>",  "fake-key <Ctrl-Shift-Right><Delete>", modes=m) # delete next word
+bind("<Ctrl-u>", "fake-key <Shift-Home><Delete>",       modes=m) # delete to start
+bind("<Ctrl-k>", "fake-key <Shift-End><Delete>",        modes=m) # delete to end
+m=["command", "prompt"]
 bind("<Ctrl-m>", "command-accept",          modes=m)
 bind("<Ctrl-h>", "rl-backward-delete-char", modes=m)
 bind("<Ctrl-a>", "rl-beginning-of-line",    modes=m)
@@ -269,10 +280,9 @@ bind("<Ctrl-w>", "rl-backward-kill-word",   modes=m)
 bind("<Alt-d>",  "rl-kill-word",            modes=m)
 bind("<Ctrl-u>", "rl-unix-line-discard",    modes=m)
 bind("<Ctrl-k>", "rl-kill-line",            modes=m)
-## Unbind defaults
-unbind("<Ctrl-p>", modes=m)
-unbind("<Ctrl-n>", modes=m)
 
 ## Completion
+unbind("<Ctrl-p>", modes=m)
+unbind("<Ctrl-n>", modes=m)
 bind("<Ctrl-p>", "completion-item-focus prev", modes=m)
 bind("<Ctrl-n>", "completion-item-focus next", modes=m)
