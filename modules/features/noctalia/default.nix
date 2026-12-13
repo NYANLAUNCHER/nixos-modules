@@ -3,7 +3,7 @@
     { wlib, lib, ... }: {
       imports = [ wlib.wrapperModules.noctalia ];
 
-      settings = lib.recursiveUpdate (fromTOML (builtins.readFile ./config/config.toml)) {
+      settings = lib.recursiveUpdate (fromTOML (builtins.readFile ./config.toml)) {
         wallpaper.default.path = "${../_assets/wallpaper.png}";
       };
     };

@@ -1,10 +1,12 @@
 {...}: {
   flake.wrappers.yazi =
-    { wlib, pkgs, ... }: {
+    { wlib, pkgs, ... }: let
+      configDir = ./.;
+    in {
       imports = [ wlib.modules.default ];
       package = pkgs.yazi;
       env = {
-        YAZI_CONFIG_HOME="${./config}";
+        YAZI_CONFIG_HOME="${configDir}";
       };
       runtimePkgs = (with pkgs; [
         exiftool

@@ -4,7 +4,7 @@ in {
   # INFO: This module should only be responsible for setting up the desktop (environment).
   # ./base.nix and ./shell.nix are responsible for installing the standard package set.
   flake.modules.nixos.desktop =
-    { pkgs, ... }: {
+    { pkgs, lib, ... }: {
       imports = [
         nixos.niri
         nixos.noctalia
@@ -12,10 +12,10 @@ in {
 
       services.greetd = {
         enable = true;
-        # useTextGreeter = true;
+        useTextGreeter = true;
         settings.default_session = {
-          # command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
-          command = "${pkgs.noctalia-greeter}/bin/noctalia-greeter-session";
+          command = "${lib.getExe' pkgs.tuigreet "tuigreet"} --background matrix --time --issue --remember --cmd niri-session";
+          
           user = "markiep";
         };
       };

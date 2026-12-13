@@ -18,6 +18,8 @@ character = "┇"
 skip-levels = 0
 
 [keys.normal]
+"C-u" = "no_op" # reserve for popups
+"C-d" = "no_op" # reserve for popups
 "C-y" = ["move_line_up", "scroll_up"]
 "C-e" = ["move_line_down", "scroll_down"]
 "V" = ["select_mode", "goto_line_end"]

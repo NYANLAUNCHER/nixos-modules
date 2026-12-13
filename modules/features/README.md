@@ -1,5 +1,5 @@
 # Features
-The directory holds all of the features I might want to reuse across hosts.
+This directory holds all of the features I might want to reuse across hosts.
 All `*.nix` files in the root of this directory organize a group of features.
 All `default.nix` files in a subdirectory create a stand-alone feature,
 typically acessible as a package through `nix shell .#<feature>` and other such methods.

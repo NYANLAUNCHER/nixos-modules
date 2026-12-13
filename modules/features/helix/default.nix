@@ -3,7 +3,7 @@
     { wlib, pkgs, ... }: let
       helixConfig = ''${(pkgs.runCommand "helix-config" {} ''
         mkdir -p $out/helix
-        cp -r ${./config}/. $out/helix/
+        cp -r ${./.}/. $out/helix/
       '')}/helix'';
     in {
       imports = [ wlib.modules.default ];
