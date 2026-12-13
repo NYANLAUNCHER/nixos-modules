@@ -17,6 +17,9 @@ import os
 import qutebrowser.api
 from qutebrowser.api import interceptor
 
+# Load settings configured via autoconfig.yml
+config.load_autoconfig(False)
+
 # Editor settings
 c.editor.command = [
     "ghostty",
@@ -30,9 +33,6 @@ c.editor.command = [
 ]
 c.editor.encoding = "utf-8"
 
-# Change the argument to True to still load settings configured via autoconfig.yml
-config.load_autoconfig(False)
-
 # Set aliases
 c.aliases = {
     "q": "close",# close current instance
@@ -43,6 +43,8 @@ c.aliases = {
     "sl": "session-load",
     "so": "config-source",
     "theme": "config-cycle colors.webpage.darkmode.enabled",# toggle theme
+    "enable-javascript": "content.javascript.enabled true",
+    "disable-javascript": "content.javascript.enabled false",
 }
 
 # Auto save settings
@@ -109,7 +111,10 @@ interceptor.register(filter_yt)
 
 c.scrolling.bar = "when-searching"
 
+# Theme:
+# c.colors.webpage.bg = "#e5e9f0" # see: https://www.nordtheme.com/docs/colors-and-palettes#snow-storm
 c.colors.webpage.darkmode.enabled = True
+c.colors.webpage.preferred_color_scheme = "dark"
 
 # Which cookies to accept. With QtWebEngine, this setting also controls
 # other features with tracking capabilities similar to those of cookies;
@@ -134,29 +139,6 @@ c.colors.webpage.darkmode.enabled = True
 #   - no-unknown-3rdparty: Accept cookies from the same origin only, unless a cookie is already set for the domain. On QtWebEngine, this is the same as no-3rdparty.
 #   - never: Don't accept cookies at all.
 config.set('content.cookies.accept', 'all', 'chrome-devtools://*')
-
-# Which cookies to accept. With QtWebEngine, this setting also controls
-# other features with tracking capabilities similar to those of cookies;
-# including IndexedDB, DOM storage, filesystem API, service workers, and
-# AppCache. Note that with QtWebKit, only `all` and `never` are
-# supported as per-domain values. Setting `no-3rdparty` or `no-
-# unknown-3rdparty` per-domain on QtWebKit will have the same effect as
-# `all`. If this setting is used with URL patterns, the pattern gets
-# applied to the origin/first party URL of the page making the request,
-# not the request URL. With QtWebEngine 5.15.0+, paths will be stripped
-# from URLs, so URL patterns using paths will not match. With
-# QtWebEngine 5.15.2+, subdomains are additionally stripped as well, so
-# you will typically need to set this setting for `example.com` when the
-# cookie is set on `somesubdomain.example.com` for it to work properly.
-# To debug issues with this setting, start qutebrowser with `--debug
-# --logfilter network --debug-flag log-cookies` which will show all
-# cookies being set.
-# Type: String
-# Valid values:
-#   - all: Accept all cookies.
-#   - no-3rdparty: Accept cookies from the same origin only. This is known to break some sites, such as GMail.
-#   - no-unknown-3rdparty: Accept cookies from the same origin only, unless a cookie is already set for the domain. On QtWebEngine, this is the same as no-3rdparty.
-#   - never: Don't accept cookies at all.
 config.set('content.cookies.accept', 'all', 'devtools://*')
 
 # Value to send in the `Accept-Language` header. Note that the value
@@ -178,52 +160,22 @@ config.set('content.headers.accept_language', '', 'https://matchmaker.krunker.io
 # between 5.12 and 5.14 (inclusive), changing the value exposed to
 # JavaScript requires a restart.
 # Type: FormatString
-config.set('content.headers.user_agent', 'Mozilla/5.0 ({os_info}) AppleWebKit/{webkit_version} (KHTML, like Gecko) {upstream_browser_key}/{upstream_browser_version} Safari/{webkit_version}', 'https://web.whatsapp.com/')
-
-# User agent to send.  The following placeholders are defined:  *
-# `{os_info}`: Something like "X11; Linux x86_64". * `{webkit_version}`:
-# The underlying WebKit version (set to a fixed value   with
-# QtWebEngine). * `{qt_key}`: "Qt" for QtWebKit, "QtWebEngine" for
-# QtWebEngine. * `{qt_version}`: The underlying Qt version. *
-# `{upstream_browser_key}`: "Version" for QtWebKit, "Chrome" for
-# QtWebEngine. * `{upstream_browser_version}`: The corresponding
-# Safari/Chrome version. * `{qutebrowser_version}`: The currently
-# running qutebrowser version.  The default value is equal to the
-# unchanged user agent of QtWebKit/QtWebEngine.  Note that the value
-# read from JavaScript is always the global value. With QtWebEngine
-# between 5.12 and 5.14 (inclusive), changing the value exposed to
-# JavaScript requires a restart.
-# Type: FormatString
-config.set('content.headers.user_agent', 'Mozilla/5.0 ({os_info}; rv:90.0) Gecko/20100101 Firefox/90.0', 'https://accounts.google.com/*')
-
-# User agent to send.  The following placeholders are defined:  *
-# `{os_info}`: Something like "X11; Linux x86_64". * `{webkit_version}`:
-# The underlying WebKit version (set to a fixed value   with
-# QtWebEngine). * `{qt_key}`: "Qt" for QtWebKit, "QtWebEngine" for
-# QtWebEngine. * `{qt_version}`: The underlying Qt version. *
-# `{upstream_browser_key}`: "Version" for QtWebKit, "Chrome" for
-# QtWebEngine. * `{upstream_browser_version}`: The corresponding
-# Safari/Chrome version. * `{qutebrowser_version}`: The currently
-# running qutebrowser version.  The default value is equal to the
-# unchanged user agent of QtWebKit/QtWebEngine.  Note that the value
-# read from JavaScript is always the global value. With QtWebEngine
-# between 5.12 and 5.14 (inclusive), changing the value exposed to
-# JavaScript requires a restart.
-# Type: FormatString
-config.set('content.headers.user_agent', 'Mozilla/5.0 ({os_info}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99 Safari/537.36', 'https://*.slack.com/*')
+user_agents = {
+    'https://web.watsapp.com':       'Mozilla/5.0 ({os_info}) AppleWebKit/{webkit_version} (KHTML, like Gecko) {upstream_browser_key}/{upstream_browser_version} Safari/{webkit_version}',
+    'https://accounts.google.com/*': 'Mozilla/5.0 ({os_info}; rv:90.0) Gecko/20100101 Firefox/90.0',
+    'https://*.slack.com/*':         'Mozilla/5.0 ({os_info}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/99 Safari/537.36',
+}
+for k, v in user_agents.items():
+    config.set('content.headers.user_agent', v, k)
 
 # Load images automatically in web pages.
-# Type: Bool
 config.set('content.images', True, 'chrome-devtools://*')
 
 # Load images automatically in web pages.
-# Type: Bool
 config.set('content.images', True, 'devtools://*')
 
-# Enable JavaScript for certain sites
-enable_js = [ "chrome-devtools://*", "devtools://*", "chrome://*/*", "qute://*/*" ]
-for x in enable_js:
-    config.set('content.javascript.enabled', True, x)
+# Enable javascript
+config.set('content.javascript.enabled', True)
 
 # Allow websites to show notifications.
 # Type: BoolAsk
@@ -232,7 +184,7 @@ for x in enable_js:
 #   - false
 #   - ask
 config.set('content.notifications.enabled', False, 'https://www.youtube.com')
-
+config.set('content.notifications.enabled', False, 'https://discord.com')
 
 # Keybinds
 config.unbind("gC")
@@ -266,6 +218,7 @@ config.bind("gD", "cmd-set-text -s :tab-give")
 config.unbind("gb")
 config.unbind("gm")
 config.bind("gh", "help")
+config.bind("gH", "open -tr ;; help")
 config.bind("gb", "bookmark-list")
 config.bind("b", "cmd-set-text -s :bookmark-load")
 config.bind("gM", "tab-move")
@@ -303,23 +256,28 @@ config.bind("+", "zoom")
 config.bind("<Ctrl-j>", "tab-move -")
 config.bind("<Ctrl-k>", "tab-move +")
 
-## Insert mode bindings
-config.bind("<Alt-e>",  "edit-text",                           mode="insert") # open prompt in text editor
-config.bind("<Ctrl-m>", "fake-key <Enter>",                    mode="insert") # return
-config.bind("<Ctrl-h>", "fake-key <Backspace>",                mode="insert") # backspace
-config.bind("<Ctrl-a>", "fake-key <Home>",                     mode="insert") # go to start
-config.bind("<Ctrl-e>", "fake-key <End>",                      mode="insert") # go to end
-config.bind("<Ctrl-f>", "fake-key <Ctrl-Right>",               mode="insert") # go forward a word
-config.bind("<Ctrl-b>", "fake-key <Ctrl-Left>",                mode="insert") # go back a word
-config.bind("<Ctrl-w>", "fake-key <Ctrl-backspace>",           mode="insert") # delete last word
-config.bind("<Alt-d>",  "fake-key <Ctrl-Shift-Right><Delete>", mode="insert") # delete next word
-config.bind("<Ctrl-u>", "fake-key <Shift-Home><Delete>",       mode="insert") # delete to start
-config.bind("<Ctrl-k>", "fake-key <Shift-End><Delete>",        mode="insert") # delete to end
+# TODO: Make this work in command, and prompt mode
+def bind(key, command, modes):
+    for mode in modes:
+        config.bind(key, command, mode=mode)
+
+## Readline-style bindings
+bind("<Alt-e>",  "edit-text",                           modes=["insert"]) # open text prompt in text editor
+bind("<Ctrl-m>", "fake-key <Enter>",                    modes=["insert", "command", "prompt"]) # return
+bind("<Ctrl-h>", "fake-key <Backspace>",                modes=["insert", "command", "prompt"]) # backspace
+bind("<Ctrl-a>", "fake-key <Home>",                     modes=["insert", "command", "prompt"]) # go to start
+bind("<Ctrl-e>", "fake-key <End>",                      modes=["insert", "command", "prompt"]) # go to end
+bind("<Ctrl-f>", "fake-key <Ctrl-Right>",               modes=["insert", "command", "prompt"]) # go forward a word
+bind("<Ctrl-b>", "fake-key <Ctrl-Left>",                modes=["insert", "command", "prompt"]) # go back a word
+bind("<Ctrl-w>", "fake-key <Ctrl-backspace>",           modes=["insert", "command", "prompt"]) # delete last word
+bind("<Alt-d>",  "fake-key <Ctrl-Shift-Right><Delete>", modes=["insert", "command", "prompt"]) # delete next word
+bind("<Ctrl-u>", "fake-key <Shift-Home><Delete>",       modes=["insert", "command", "prompt"]) # delete to start
+bind("<Ctrl-k>", "fake-key <Shift-End><Delete>",        modes=["insert", "command", "prompt"]) # delete to end
 config.unbind("<Ctrl-p>")
 config.unbind("<Ctrl-n>")
-config.bind("<Ctrl-p>", "fake-key <Up>",   mode="insert") # previous
-config.bind("<Ctrl-n>", "fake-key <Down>", mode="insert") # next
+bind("<Ctrl-p>", "fake-key <Up>",   modes=["insert"]) # previous
+bind("<Ctrl-n>", "fake-key <Down>", modes=["insert"]) # next
 
 ## Command mode bindings
-config.bind("<Ctrl-p>", "fake-key <Up>", mode="command") # previous
-config.bind("<Ctrl-n>", "fake-key <Down>", mode="command") # next
+bind("<Ctrl-p>", "fake-key <Up>",   modes=["insert", "command", "prompt"]) # previous
+bind("<Ctrl-n>", "fake-key <Down>", modes=["insert", "command", "prompt"]) # next
