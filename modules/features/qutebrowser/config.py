@@ -187,6 +187,8 @@ config.bind("j", "scroll-page   0    0.1")
 config.bind("k", "scroll-page   0   -0.1")
 config.bind("h", "scroll-page  0.1    0")
 config.bind("l", "scroll-page -0.1    0")
+config.bind("gg", "scroll-to-perc 0")
+config.bind("ge", "scroll-to-perc 100")
 
 config.bind("J", "tab-prev")
 config.bind("K", "tab-next")

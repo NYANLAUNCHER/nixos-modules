@@ -14,3 +14,4 @@ background-blur = 50
 window-padding-x = 2
 # Fonts
 font-family = JetBrainsMono Nerd Font Mono
+theme = noctalia

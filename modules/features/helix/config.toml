@@ -31,8 +31,8 @@ skip-levels = 0
 "m" = ":zoom"
 
 [keys.normal."g"]
-"j" = "goto_last_line"
-"k" = "goto_file_start"
+"k" = "page_cursor_half_up"
+"j" = "page_cursor_half_down"
 
 [keys.select]
 ";" = ["collapse_selection", "normal_mode"]
