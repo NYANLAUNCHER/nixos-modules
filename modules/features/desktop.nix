@@ -12,9 +12,10 @@ in {
 
       services.greetd = {
         enable = true;
-        useTextGreeter = true;
+        # useTextGreeter = true;
         settings.default_session = {
-          command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
+          # command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
+          command = "${pkgs.noctalia-greeter}/bin/noctalia-greeter-session";
           user = "markiep";
         };
       };

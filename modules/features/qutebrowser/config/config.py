@@ -104,7 +104,7 @@ interceptor.register(filter_yt)
 c.scrolling.bar = "when-searching"
 
 # Theme:
-# c.colors.webpage.bg = "#e5e9f0" # see: https://www.nordtheme.com/docs/colors-and-palettes#snow-storm
+c.colors.webpage.bg = "#e5e9f0" # see: https://www.nordtheme.com/docs/colors-and-palettes#snow-storm
 c.colors.webpage.darkmode.enabled = True
 c.colors.webpage.preferred_color_scheme = "dark"
 
