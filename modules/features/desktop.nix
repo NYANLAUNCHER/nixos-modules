@@ -5,7 +5,6 @@ in {
   # ./base.nix and ./shell.nix are responsible for installing the standard package set.
   flake.modules.nixos.desktop =
     { pkgs, lib, ... }: let
-      # selfPkgs = inputs.flake.packages.${pkgs.stdenv.hostPlatform.system};
       niri-package = inputs.niri-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
       # Default wallpaper for all users
       wallpaper = ./_assets/wallpaper.png;

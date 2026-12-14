@@ -16,7 +16,6 @@
       escapingFunction = wlib.escapeShellArgWithEnv;
       env = rec {
         PATH = "$PATH:${./_assets/bin}";
-        SHELL = lib.getExe package;
 
         # XDG Base Directories:
         XDG_CONFIG_HOME = "$HOME/.config";
@@ -62,7 +61,6 @@
         nt = "$HOME/notes"; # links to $XDG_DOCUMENTS_DIR/.notes
         TODO = "$nt/TODO.md";
       };
-      # Manually choose which programs should be included
       runtimePkgs = (with selfPkgs; [ # wrapped packages
         bash
         helix
