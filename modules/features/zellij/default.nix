@@ -1,19 +1,17 @@
 {...}: {
   flake.wrappers.zellij =
-    { wlib, pkgs, ... }: let
+    { wlib, lib, pkgs, ... }: let
       configDir = ./.;
     in {
       imports = [ wlib.modules.default ];
       package = pkgs.zellij;
-      flags = { "--config-dir" = "${configDir}"; };
-      # runShell = [ "echo" "${package}" ];
-      # argv0type = command: ''
-      #   cmd="${lib.getExe package}"
-      #   if [ -n "$ZELLIJ_SHELL" ]; then
-      #     $cmd --config-dir ${configDir} options --default-shell $ZELLIJ_SHELL
-      #   else
-      #     $cmd --config-dir ${configDir}
-      #   fi
-      # '';
+      flags = {
+        "--config-dir" = "${configDir}";
+      } // lib.optionalAttrs (builtins.getEnv "ZELLIJ_SHELL" != "") {
+        "--default-shell" = {
+          data = "\${ZELLIJ_SHELL}";
+          esc-fn = wlib.escapeShellArgWithEnv;
+        };
+      };
     };
 }

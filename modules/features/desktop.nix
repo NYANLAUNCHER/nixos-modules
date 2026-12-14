@@ -43,7 +43,11 @@ in {
         nixos.autoscroll
       ];
 
-      environment.systemPackages = [ wallpaperScript ] ++ (with pkgs; [ xwayland-satellite fuzzel swaylock ]);
+      environment.systemPackages = [ wallpaperScript ] ++ (with pkgs; [
+        wl-clipboard
+        xwayland-satellite
+        fuzzel swaylock # from niri/default.nix
+      ]);
 
       # TODO: Using unwrapped version of Niri til I can make nice config 
       programs.niri.enable = true;
