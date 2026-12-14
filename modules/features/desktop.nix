@@ -15,8 +15,14 @@ in {
         name = "set-wallpaper";
         runtimeInputs = (with pkgs; [ coreutils systemd ]);
         text = ''
+          wp="$HOME/${wallpaperFile}"
+          if [[ $# -eq 0 ]]; then
+            ln -sfn -- "${wallpaper}" "$wp"
+            systemctl --user restart wallpaper.service
+            exit 0
+          fi
           if [[ $# -ne 1 ]]; then
-            echo "Usage: set-wallpaper <image-path>"
+            echo "Usage: set-wallpaper [image-path]"
             exit 1
           fi
           wallpaper="$(realpath -e -- "$1")"
@@ -24,9 +30,10 @@ in {
             echo "Error: Not a valid image file"
             exit 1
           fi
-          mkdir -p "$(dirname "$HOME"/${wallpaperFile})"
-          ln -sfn -- "$wallpaper" "${wallpaperFile}"
+          mkdir -p "$(dirname "$wp")"
+          ln -sfn -- "$wallpaper" "$wp"
           systemctl --user restart wallpaper.service
+          echo "Wallpaper changed to: $wallpaper"
         '';
       };
     in {
