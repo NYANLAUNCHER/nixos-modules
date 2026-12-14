@@ -67,9 +67,27 @@
           '') units}
         '';
       };
+
+      stop-quickshell = pkgs.writeShellApplication {
+        name = "stop-quickshell";
+        runtimeInputs = (with pkgs; [ coreutils systemd ]);
+        text = let
+          units = (builtins.attrNames quickshell-units);
+        in ''
+          ${lib.concatMapStringsSep "\n" (name: ''
+            printf "Stopping unit: \033[1;32m%s\033[0m\n" "${name}.service"
+            systemctl --user stop ${lib.escapeShellArg "${name}.service"}
+          '') units}
+        '';
+      };
     in {
-      environment.systemPackages = [ quickshell restart-quickshell ];
+      environment.systemPackages = [ quickshell restart-quickshell stop-quickshell ];
       environment.sessionVariables = { inherit QML2_IMPORT_PATH; };
       systemd.user.services = quickshell-units;
+      # Back the network, bluetooth, battery and power-profile widgets.
+      networking.networkmanager.enable = true;
+      hardware.bluetooth.enable = true;
+      services.upower.enable = true;
+      services.power-profiles-daemon.enable = true;
     };
 }
