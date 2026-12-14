@@ -1,16 +1,12 @@
 { self, ... }: {
   flake.wrappers.zellij =
-    { wlib, lib, pkgs, ... }: let
-      configDir = ./.;
-      shell = self.wrappers.shell.wrap { inherit pkgs; };
-    in {
+    { wlib, lib, pkgs, ... }: {
       imports = [ wlib.modules.default ];
       package = pkgs.zellij;
       escapingFunction = wlib.escapeShellArgWithEnv;
       flags = {
-        "--config-dir" = "${configDir}";
-        #"--default-shell"
+        "--config-dir" = "${./.}";
       };
-      env.SHELL = "${lib.getExe shell}";
+      env.SHELL = "${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.shell}";
     };
 }
