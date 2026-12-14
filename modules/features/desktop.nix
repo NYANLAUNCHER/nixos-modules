@@ -11,7 +11,7 @@ in {
       wallpaper = ./_assets/wallpaper.png;
       # Path in home dir to the current wallpaper file/link
       wallpaperFile = ".local/state/wallpaper";
-      wallpaperScript = pkgs.writeShellApplication {
+      set-wallpaper = pkgs.writeShellApplication {
         name = "set-wallpaper";
         runtimeInputs = (with pkgs; [ coreutils systemd ]);
         text = ''
@@ -36,6 +36,42 @@ in {
           echo "Wallpaper changed to: $wallpaper"
         '';
       };
+
+      launcher = pkgs.writeShellApplication {
+        name = "launcher";
+        runtimeInputs = (with pkgs; [ coreutils systemd ]);
+        text = ''
+          set -euo pipefail
+
+          config=$(mktemp)
+          trap 'rm -f "$config"' EXIT
+
+          cat > "$config" <<'EOF'
+          [main]
+          font=JetBrainsMono Nerd Font:size=12
+          width=45
+          horizontal-pad=20
+          vertical-pad=12
+          inner-pad=8
+
+          [colors]
+          background=1e1e2eff
+          text=cdd6f4ff
+          match=89b4faff
+          selection=313244ff
+          selection-text=cdd6f4ff
+          selection-match=89b4faff
+          border=89b4faff
+
+          [border]
+          width=2
+          radius=8
+          EOF
+
+          # Launch Fuzzel with the generated configuration
+          fuzzel --config "$config"
+        '';
+      };
     in {
       imports = [
         # nixos.niri
@@ -43,7 +79,7 @@ in {
         nixos.autoscroll
       ];
 
-      environment.systemPackages = [ wallpaperScript ] ++ (with pkgs; [
+      environment.systemPackages = [ set-wallpaper launcher ] ++ (with pkgs; [
         wl-clipboard
         xwayland-satellite
         fuzzel swaylock # from niri/default.nix
