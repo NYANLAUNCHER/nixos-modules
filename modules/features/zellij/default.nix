@@ -1,6 +1,6 @@
 { self, ... }: {
   flake.wrappers.zellij =
-    { wlib, pkgs, ... }: let
+    { wlib, lib, pkgs, ... }: let
       configDir = ./.;
       shell = self.wrappers.shell.wrap { inherit pkgs; };
     in {
@@ -11,6 +11,6 @@
         "--config-dir" = "${configDir}";
         #"--default-shell"
       };
-      env.SHELL = "${shell}";
+      env.SHELL = "${lib.getExe shell}";
     };
 }
