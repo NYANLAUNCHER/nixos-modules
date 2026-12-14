@@ -7,4 +7,8 @@
   systems = [
     "x86_64-linux"
   ];
+  perSystem = { pkgs, ... }: {
+    packages.obsbot-linux = pkgs.callPackage ../pkgs/obsbot-linux.nix {};
+    packages.autoscroll-linux = pkgs.callPackage ../pkgs/autoscroll-linux.nix {};
+  };
 }
