@@ -8,6 +8,7 @@ in {
       nixos.desktop
       nixos.user-markiep
       {
+        networking.networkmanager.enable = true;
         networking.hostName = "mp-nixdesktop"; # Define your hostname.
         time.timeZone = "America/Chicago";
         time.hardwareClockInLocalTime = true;
