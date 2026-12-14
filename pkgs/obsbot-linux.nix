@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "NYANLAUNCHER";
     repo = "obsbot-linux";
-    rev = "main"; # Replace with a pinned commit SHA
+    rev = "main";
     hash = "sha256-huQD/zYn8HWH/iEzZlf+tpOmwr8+O+T7qWhP5D/YlPg=";
   };
 
@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
+    gst_all_1.gst-libav
   ];
 
   cmakeFlags = [

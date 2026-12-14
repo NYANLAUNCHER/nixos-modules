@@ -44,10 +44,8 @@
             Restart = "on-failure";
           };
         } extra;
-    in {
-      environment.systemPackages = [ quickshell ];
-      environment.sessionVariables = { inherit QML2_IMPORT_PATH; };
-      systemd.user.services = {
+
+      quickshell-units = {
         # A stale socket file left by a crash would block notifd from binding.
         quickshell-notifd = mkService "notifd" {
           preStart = "${pkgs.coreutils}/bin/rm -f %t/qs-notifd.sock";
@@ -56,5 +54,22 @@
         quickshell-sidebar = mkService "sidebar" { };
         quickshell-osd     = mkService "osd" { };
       };
+
+      restart-quickshell = pkgs.writeShellApplication {
+        name = "restart-quickshell";
+        runtimeInputs = (with pkgs; [ coreutils systemd ]);
+        text = let
+          units = (builtins.attrNames quickshell-units);
+        in ''
+          ${lib.concatMapStringsSep "\n" (name: ''
+            printf "Restarting unit: \033[1;32m%s\033[0m\n" "${name}.service"
+            systemctl --user restart ${lib.escapeShellArg "${name}.service"}
+          '') units}
+        '';
+      };
+    in {
+      environment.systemPackages = [ quickshell restart-quickshell ];
+      environment.sessionVariables = { inherit QML2_IMPORT_PATH; };
+      systemd.user.services = quickshell-units;
     };
 }
