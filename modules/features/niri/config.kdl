@@ -273,7 +273,6 @@ binds {
     // You can find the full list by running `niri msg action --help`.
 
     // Mod-Shift-/, which is usually the same as Mod-?,
-    // shows a list of important hotkeys.
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
@@ -315,13 +314,7 @@ binds {
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
-    //
-    // This is a release bind.
-    // Press and release Mod by itself to trigger it.
     Mod+O { toggle-overview; }
-    /-Mod {
-        release { toggle-overview; }
-    }
 
     // You can also bind both press and release actions like so.
     // If the press action fires, the release action
@@ -336,29 +329,7 @@ binds {
     Mod+Q repeat=false { close-window; }
     Alt+F4 repeat=false { close-window; }
 
-    // Window columns are an important "building block" in niri,
-    // and many binds operate on columns rather than individual windows.
-    // Navigate Windows:
-    Mod+H     { focus-column-left; }
-    Mod+J     { focus-window-down; }
-    // Mod+J     { focus-window-or-workspace-down; }
-    Mod+K     { focus-window-up; }
-    // Mod+K     { focus-window-or-workspace-up; }
-    Mod+L     { focus-column-right; }
-    // Move Windows:
-    Mod+Ctrl+H     { move-column-left; }
-    Mod+Ctrl+J     { move-window-down; }
-    // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
-    Mod+Ctrl+K     { move-window-up; }
-    // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
-    Mod+Ctrl+L     { move-column-right; }
-
-    // Resize Windows:
-    // Mod+Left  { focus-column-left; }
-    // Mod+Down  { focus-window-down; }
-    // Mod+Up    { focus-window-up; }
-    // Mod+Right { focus-column-right; }
-
+    // Monitor: {{{
     Mod+Shift+Left  { focus-monitor-left; }
     Mod+Shift+Down  { focus-monitor-down; }
     Mod+Shift+Up    { focus-monitor-up; }
@@ -376,6 +347,28 @@ binds {
     Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
     Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
     Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+    // }}}
+
+    // Window columns are an important "building block" in niri,
+    // and many binds operate on columns rather than individual windows.
+    // Navigate Windows:
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-or-workspace-down; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+L { focus-column-right; }
+    // Move Windows:
+    Mod+Ctrl+H     { move-column-left; }
+    Mod+Ctrl+J     { move-window-down; }
+    // Mod+Ctrl+J     { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+K     { move-window-up; }
+    // Mod+Ctrl+K     { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+L     { move-column-right; }
+
+    // Resize Windows:
+    // Mod+Left  { focus-column-left; }
+    // Mod+Down  { focus-window-down; }
+    // Mod+Up    { focus-window-up; }
+    // Mod+Right { focus-column-right; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Shift+Ctrl+Left  { move-window-to-monitor-left; }

@@ -7,20 +7,60 @@ in {
     { pkgs, lib, ... }: let
       # selfPkgs = inputs.flake.packages.${pkgs.stdenv.hostPlatform.system};
       niri-package = inputs.niri-flake.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
+      # Default wallpaper for all users
+      wallpaper = ./_assets/wallpaper.png;
+      # Path in home dir to the current wallpaper file/link
+      wallpaperFile = ".local/state/wallpaper";
+      wallpaperScript = pkgs.writeShellApplication {
+        name = "set-wallpaper";
+        runtimeInputs = (with pkgs; [ coreutils systemd ]);
+        text = ''
+          if [[ $# -ne 1 ]]; then
+            echo "Usage: set-wallpaper <image-path>"
+            exit 1
+          fi
+          wallpaper="$(realpath -e -- "$1")"
+          if [[ ! -f "$wallpaper" ]]; then
+            echo "Error: Not a valid image file"
+            exit 1
+          fi
+          mkdir -p "$(dirname "$HOME"/${wallpaperFile})"
+          ln -sfn -- "$wallpaper" "${wallpaperFile}"
+          systemctl --user restart wallpaper.service
+        '';
+      };
     in {
       imports = [
-        # TODO: Using unwrapped version of Niri til I can make nice config 
         # nixos.niri
-        # nixos.noctalia
         nixos.quickshell
         nixos.autoscroll
       ];
 
+      environment.systemPackages = [ wallpaperScript ] ++ (with pkgs; [ xwayland-satellite fuzzel swaylock ]);
+
+      # TODO: Using unwrapped version of Niri til I can make nice config 
       programs.niri.enable = true;
       programs.niri.package = niri-package;
       environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Electron apps on Wayland
 
-      environment.systemPackages = (with pkgs; [ xwayland-satellite fuzzel swaylock ]);
+      # Wallpaper Service
+      systemd.user.services.wallpaper = {
+        description = "Wayland wallpaper service";
+        wantedBy = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        partOf = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = "${pkgs.writeShellScript "swaybg-start" ''
+            WALLPAPER="$HOME/${wallpaperFile}"
+            if [ -f "$WALLPAPER" ]; then
+              ${lib.getExe pkgs.swaybg} -m fill -i "$WALLPAPER"
+            else
+              ${lib.getExe pkgs.swaybg} -m fill -i "${wallpaper}"
+            fi
+          ''}";
+          Restart = "on-failure";
+        };
+      };
 
       services.greetd = {
         enable = true;
