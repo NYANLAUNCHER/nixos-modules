@@ -2,7 +2,6 @@
   # Provides interactive shell with my wrapped packages
   # Run with `nix run ~/.nixos#shell`
   # TODO:
-  # ENV: ZELLIJ_SHELL="" # Will disable loading this shell in Zellij, see: ./zellij/default.nix
   # ENV: NIX_SHELL_UNWRAP=0 # 1, will use the unwrapped variants of my packages
   flake.wrappers.shell =
     { wlib, lib, pkgs, ... }: let
@@ -18,9 +17,6 @@
       env = rec {
         PATH = "$PATH:${./_assets/bin}";
         SHELL = lib.getExe package;
-        ZELLIJ_SHELL = "${pkgs.writeShellScript "zellij-shell" ''
-          nix run ${../..}#shell
-        ''}";
 
         # XDG Base Directories:
         XDG_CONFIG_HOME = "$HOME/.config";
@@ -73,7 +69,11 @@
         yazi
         zellij
       ]) ++ (with pkgs; [ # packages from nixpkgs
-        btop ripgrep-all fd jq
+        btop
+        ripgrep-all
+        fd
+        jq
+        timg
       ]);
     };
 

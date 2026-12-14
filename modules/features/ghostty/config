@@ -7,7 +7,7 @@ config-file = themes/nordic
 # Zellij Integration:
 config-file = zellij.conf
 # Styling
-maximize = true
+maximize = false
 gtk-titlebar-hide-when-maximized = true
 background-opacity = 0.85
 background-blur = 50
