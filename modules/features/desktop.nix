@@ -72,6 +72,9 @@ in {
           fuzzel --config "$config"
         '';
       };
+
+      # WebCam
+      obsbot-linux = pkgs.callPackage ../../pkgs/obsbot-linux.nix {};
     in {
       imports = [
         # nixos.niri
@@ -79,7 +82,7 @@ in {
         nixos.autoscroll
       ];
 
-      environment.systemPackages = [ set-wallpaper launcher ] ++ (with pkgs; [
+      environment.systemPackages = [ set-wallpaper launcher obsbot-linux ] ++ (with pkgs; [
         wl-clipboard
         xwayland-satellite
         fuzzel swaylock # from niri/default.nix
