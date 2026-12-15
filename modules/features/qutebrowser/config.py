@@ -71,6 +71,7 @@ c.url.searchengines = {
     '/s': 'https://search.brave.com/search?q=site%3A{}',
     '/sgh': 'https://search.brave.com/search?q=site%3Agithub.com {}',
     '/gh': 'https://github.com/NYANLAUNCHER?tab=repositories&q={}',# search personal repos
+    '/rs': 'https://docs.rs/releases/search?query={}',
     '/nw': 'https://wiki.nixos.org/w/index.php?search={}', # NixOS Wiki
     '/no': 'https://search.nixos.org/options?channel=26.05&query={}&type=options', # NixOS configuration options
     '/np': 'https://search.nixos.org/packages?channel=26.05&query={}', # nixpkgs
