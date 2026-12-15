@@ -55,7 +55,7 @@
         quickshell-osd     = mkService "osd" { };
       };
 
-      restart-quickshell = pkgs.writeShellApplication {
+      start-quickshell = pkgs.writeShellApplication {
         name = "restart-quickshell";
         runtimeInputs = (with pkgs; [ coreutils systemd ]);
         text = let
@@ -63,7 +63,7 @@
         in ''
           ${lib.concatMapStringsSep "\n" (name: ''
             printf "Restarting unit: \033[1;32m%s\033[0m\n" "${name}.service"
-            systemctl --user restart ${lib.escapeShellArg "${name}.service"}
+            systemctl --user start ${lib.escapeShellArg "${name}.service"}
           '') units}
         '';
       };
@@ -81,7 +81,7 @@
         '';
       };
     in {
-      environment.systemPackages = [ quickshell restart-quickshell stop-quickshell ];
+      environment.systemPackages = [ quickshell start-quickshell stop-quickshell ];
       environment.sessionVariables = { inherit QML2_IMPORT_PATH; };
       systemd.user.services = quickshell-units;
       # Back the network, bluetooth, battery and power-profile widgets.
