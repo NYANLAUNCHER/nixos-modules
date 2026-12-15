@@ -56,7 +56,7 @@
       };
 
       start-quickshell = pkgs.writeShellApplication {
-        name = "restart-quickshell";
+        name = "start-quickshell";
         runtimeInputs = (with pkgs; [ coreutils systemd ]);
         text = let
           units = (builtins.attrNames quickshell-units);
