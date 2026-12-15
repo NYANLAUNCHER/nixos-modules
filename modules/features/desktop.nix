@@ -36,39 +36,64 @@ in {
         '';
       };
 
+      launcherConfig = ''
+        [main]
+        font=JetBrainsMono Nerd Font:size=12
+        width=45
+        horizontal-pad=20
+        vertical-pad=12
+        inner-pad=8
+
+        [colors]
+        background=1e1e2eff
+        text=cdd6f4ff
+        match=89b4faff
+        selection=313244ff
+        selection-text=cdd6f4ff
+        selection-match=89b4faff
+        border=89b4faff
+
+        [border]
+        width=2
+        radius=8
+      '';
       launcher = pkgs.writeShellApplication {
         name = "launcher";
         runtimeInputs = (with pkgs; [ coreutils systemd ]);
         text = ''
           set -euo pipefail
-
           config=$(mktemp)
           trap 'rm -f "$config"' EXIT
-
           cat > "$config" <<'EOF'
-          [main]
-          font=JetBrainsMono Nerd Font:size=12
-          width=45
-          horizontal-pad=20
-          vertical-pad=12
-          inner-pad=8
-
-          [colors]
-          background=1e1e2eff
-          text=cdd6f4ff
-          match=89b4faff
-          selection=313244ff
-          selection-text=cdd6f4ff
-          selection-match=89b4faff
-          border=89b4faff
-
-          [border]
-          width=2
-          radius=8
+            ${launcherConfig}
           EOF
-
-          # Launch Fuzzel with the generated configuration
           fuzzel --config "$config"
+        '';
+      };
+      shell-launcher = pkgs.writeShellApplication {
+        name = "shell-launcher";
+        runtimeInputs = (with pkgs; [ coreutils systemd ]);
+        text = ''
+          set -euo pipefail
+          config=$(mktemp)
+          trap 'rm -f "$config"' EXIT
+          cat > "$config" <<'EOF'
+            ${launcherConfig}
+          EOF
+          cmd=$({
+            for dir in $(printf '%s' "$PATH" | tr ':' ' '); do
+              [ -d "$dir" ] || continue
+              for file in "$dir"/*; do
+                [ -f "$file" ] && [ -x "$file" ] || continue
+                name=''${file##*/}
+                case "$name" in
+                    [!a-zA-Z]*) continue ;;
+                esac
+                printf '%s\n' "$name"
+              done
+            done
+          } | sort -u | fuzzel --config "$config" --dmenu)
+          $cmd
         '';
       };
 
@@ -81,7 +106,7 @@ in {
         nixos.autoscroll
       ];
 
-      environment.systemPackages = [ set-wallpaper launcher obsbot-linux ] ++ (with pkgs; [
+      environment.systemPackages = [ set-wallpaper launcher shell-launcher obsbot-linux ] ++ (with pkgs; [
         wl-clipboard
         xwayland-satellite
         fuzzel swaylock # from niri/default.nix

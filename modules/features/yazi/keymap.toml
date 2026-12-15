@@ -50,7 +50,8 @@ run  = "cd $XDG_DOCUMENTS_DIR"
 desc = "Goto documents directory."
 [[mgr.prepend_keymap]]
 on   = ["g", "d"]
-run  = "cd $XDG_DOWNLOAD_DIR"
+# run  = "cd $XDG_DOWNLOAD_DIR"
+run  = "cd ~/tmp"
 desc = "Goto downloads directory."
 [[mgr.prepend_keymap]]
 on   = ["g", "t"]
