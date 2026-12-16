@@ -437,7 +437,7 @@ binds {
 
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
-    Super+Mod+P { power-off-monitors; }
+    Mod+Ctrl+P { power-off-monitors; }
     // The quit action will show a confirmation dialog to avoid accidental exits.
-    Super+Mod+Q { quit; }
+    Mod+Ctrl+Q { quit; }
 }
